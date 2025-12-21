@@ -19,6 +19,8 @@ LOG_MODULE_REGISTER(ocsmart, LOG_LEVEL_DBG);
 
 
 #include "MyMqtt.h"
+#include "gpio.h"
+#include "pwm.h"
 
 
 
@@ -115,7 +117,11 @@ int main(void)
 
 	k_thread_name_set(mqtt_t_id, "MQTT Client");
 
+	pin_t user_led = PIN('B', 0);
+	HANDLE_INIT(gpio_init(user_led, OUTPUT));
 
+	pin_t q9 = PIN('A', 3);
+	HANDLE_INIT(pwm_init(q9, 1000));
 
 	int b = 0;
 
@@ -124,6 +130,9 @@ int main(void)
 
 		k_sleep(K_MSEC(1000));
 		a->publish(MqttMsg(b++));
+		gpio_write(user_led, GPIO_TOGGLE);
+
+		pwm_write(q9, 300);
 	}
 
 	return 0;
@@ -133,5 +142,7 @@ void init_error(const char* func) {
 	for(;;) {
 		LOG_ERR("INIT_ERROR: %s", func);
 		k_sleep(K_MSEC(1000));
+
+		
 	}
 }

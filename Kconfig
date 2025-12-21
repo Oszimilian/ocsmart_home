@@ -1,0 +1,9 @@
+mainmenu "My Application"
+config USE_HAL
+  default y
+  bool
+  select USE_STM32_HAL_GPIO
+  select USE_STM32_HAL_TIM
+  select USE_STM32_HAL_TIM_EX
+  select USE_STM32_HAL_ADC
+source "Kconfig.zephyr"

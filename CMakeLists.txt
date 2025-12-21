@@ -5,6 +5,8 @@ project(blinky)
 target_sources(app PRIVATE 
     src/main.cpp
     src/MyMqtt.cpp
+    src/gpio.cpp
+    src/pwm.cpp
 )
 
 target_link_directories(app PUBLIC src/)
