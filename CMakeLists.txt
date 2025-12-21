@@ -7,6 +7,8 @@ target_sources(app PRIVATE
     src/MyMqtt.cpp
     src/gpio.cpp
     src/pwm.cpp
+    src/output.cpp
+    src/cross.cpp
 )
 
 target_link_directories(app PUBLIC src/)

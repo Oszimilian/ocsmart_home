@@ -21,6 +21,8 @@ LOG_MODULE_REGISTER(ocsmart, LOG_LEVEL_DBG);
 #include "MyMqtt.h"
 #include "gpio.h"
 #include "pwm.h"
+#include "output.h"
+#include "cross.h"
 
 
 
@@ -42,10 +44,27 @@ struct k_thread mqtt_thread;
 
 MyMqtt mymqtt;
 
+Output outputs[] = {
+	Output(PIN('E', 13), PIN('D', 0), &mymqtt, "Q1"),
+	Output(PIN('E', 11), PIN('D', 1), &mymqtt, "Q2")
+};
+
+
+Cross left_cross(
+	PIN('G', 12),
+	PIN('G', 1),
+	PIN('G', 15),
+	PIN('G', 9),
+	outputs,
+	sizeof(outputs) / sizeof(outputs[0])
+);
+
 
 int main(void)
 {
 
+	
+	
 
 
 	wait_for_network();
@@ -64,28 +83,14 @@ int main(void)
 		.set_connection_tries(10)
 		.build();
 
-	auto a = mymqtt.add_publisher("/pub/1");
+
+	for (int i = 0; i < sizeof(outputs) / sizeof(outputs[0]); i++) {
+		HANDLE_INIT(outputs[i].init());
+	}
+
+	left_cross.init();
 
 
-
-
-	mymqtt.add_subscriber("/slider/test", [](const MqttMsg& msg) {
-		
-		int msg_value = 0;
-		int len;
-		char* payload;
-		msg.get(&payload, &len);
-		for (int i = 0; i < len; i++) {
-			if (payload[i] >= '0' && payload[i] <= '9') {
-				msg_value += pow(10, len - i - 1) * (uint8_t)(payload[i] - '0'); 
-				
-			}
-		}
-
-		printf("Value: %d \n", msg_value);
-
-		return 0;
-	});
 
 
 
@@ -115,24 +120,16 @@ int main(void)
 
 
 
-	k_thread_name_set(mqtt_t_id, "MQTT Client");
-
-	pin_t user_led = PIN('B', 0);
-	HANDLE_INIT(gpio_init(user_led, OUTPUT));
-
-	pin_t q9 = PIN('A', 3);
-	HANDLE_INIT(pwm_init(q9, 1000));
-
-	int b = 0;
 
 	for(;;) {
 
+		for (int i = 0; i < sizeof(outputs) / sizeof(outputs[0]); i++) {
+			outputs[i].update();
+		}
+		left_cross.update();
 
-		k_sleep(K_MSEC(1000));
-		a->publish(MqttMsg(b++));
-		gpio_write(user_led, GPIO_TOGGLE);
 
-		pwm_write(q9, 300);
+		k_sleep(K_MSEC(500));
 	}
 
 	return 0;

@@ -121,17 +121,32 @@ int gpio_init(pin_t pin_id, pin_option_t option) {
 
 
     gpio.Pin = pin;
-    gpio.Mode = GPIO_MODE_OUTPUT_PP;
-    gpio.Pull = GPIO_NOPULL;
+
+    
     gpio.Speed = GPIO_SPEED_FREQ_HIGH;
 
-    if (option == PWM) {
-        ret = pwm_get_af_from_pinid(pin_id, &af);
-        HANDLE_EXIT(ret);
+    switch(option) {
+        case PWM: 
+            {
+                ret = pwm_get_af_from_pinid(pin_id, &af);
+                HANDLE_EXIT(ret);
+                gpio.Mode = GPIO_MODE_AF_PP;
+                gpio.Alternate = af;
+            }
+            break;
 
-        gpio.Mode = GPIO_MODE_AF_PP;
+        case OUTPUT:
+            gpio.Mode = GPIO_MODE_OUTPUT_PP;
+            break;
 
-        gpio.Alternate = af;
+        case INPUT:
+            gpio.Pull = GPIO_PULLUP;
+            gpio.Mode = GPIO_MODE_INPUT;
+            break;
+
+        default:
+            ret = -1;
+            break;
     }
 
 
@@ -160,6 +175,27 @@ int gpio_write(pin_t pin_id, uint8_t value) {
         case GPIO_OFF: HAL_GPIO_WritePin((GPIO_TypeDef *)bank, pin, GPIO_PIN_RESET); break;
         case GPIO_TOGGLE: HAL_GPIO_TogglePin((GPIO_TypeDef *)bank, pin); break;
         default: ret = -1; break;
+    }
+
+    return ret;
+}
+
+int gpio_read(pin_t pin_id, bool *value) {
+    int ret = 0;
+
+    uint32_t pin = 0;
+    uint32_t bank = 0;
+
+    ret = gpio_get_pin_from_pinid(pin_id, &pin);
+    HANDLE_EXIT(ret);
+
+    ret = gpio_get_bank_from_pinid(pin_id, &bank);
+    HANDLE_EXIT(ret);
+
+    if (HAL_GPIO_ReadPin((GPIO_TypeDef *)bank, pin) == GPIO_PIN_SET) {
+        *value = false;
+    } else {
+        *value = true;
     }
 
     return ret;
