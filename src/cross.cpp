@@ -3,6 +3,7 @@
 #include "gpio.h"
 #include "handle.h"
 
+
 Cross::Cross(pin_t up, pin_t down, pin_t right, pin_t left, Output *ouputs, int output_size):
     _up(up),
     _down(down),
@@ -28,6 +29,19 @@ int Cross::init() {
 
     ret = gpio_init(_left, INPUT);
     HANDLE_EXIT(ret);
+
+    ret = _debounce.add(_up);
+    HANDLE_EXIT(ret);
+
+    ret = _debounce.add(_down);
+    HANDLE_EXIT(ret);
+
+    ret = _debounce.add(_right);
+    HANDLE_EXIT(ret);
+
+    ret = _debounce.add(_left);
+    HANDLE_EXIT(ret);
+
 }
 
 void Cross::sleep() {
@@ -38,24 +52,30 @@ int Cross::update() {
     bool up_state, down_state, right_state, left_state;
     int ret = 0;
 
-    ret = gpio_read(_up, &up_state);
+    ret = _debounce.update();
     HANDLE_EXIT(ret);
 
-    ret = gpio_read(_down, &down_state);
+    ret = _debounce.get(_up, &up_state);
     HANDLE_EXIT(ret);
 
-    ret = gpio_read(_right, &right_state);
+    ret = _debounce.get(_down, &down_state);
     HANDLE_EXIT(ret);
 
-    ret = gpio_read(_left, &left_state);
+    ret = _debounce.get(_right, &right_state);
     HANDLE_EXIT(ret);
 
+    ret = _debounce.get(_left, &left_state);
+    HANDLE_EXIT(ret);
+
+    /*
     printf("UP: %d \n", up_state);
     printf("DOWN: %d \n", down_state);
     printf("RIGHT: %d \n", right_state);
     printf("LEFT: %d \n", left_state);
+    printf("POS: %d \n", _pos);
+    printf("State: %d \n", _state);
     printf("----------------------------- \n");
-
+    */
     if (_state == State::Idle) {
         if (up_state || down_state || right_state || left_state) {
             _state = State::Choose;
@@ -67,24 +87,34 @@ int Cross::update() {
     }
 
     if (_state == State::Choose) {
-        _outputs[_pos].toggle();
+        _outputs[_pos].select();
+        
     }
 
     if (_state == State::Selected) {
-        _outputs[_pos].select();
+        if (_blinky_delay == 0) {
+            _outputs[_pos].toggle();
+            _blinky_delay = 10;
+        }
+
+        _blinky_delay--;
+
     }
 
     if (_state == State::Choose) {
         if (up_state && down_state && !right_state && !left_state) {
             _state = State::Selected;
+            return ret;
         }
         else if (!up_state && !down_state && right_state && !left_state) {
+            _outputs[_pos].deselct();
             _pos++;
             if (_pos == _output_size) {
                 _pos = 0;
             }
         }
         else if (!up_state && !down_state && !right_state && left_state) {
+            _outputs[_pos].deselct();
             _pos--;
             if (_pos == -1) {
                 _pos = _output_size - 1;
@@ -93,18 +123,18 @@ int Cross::update() {
     }
 
     if (_state == State::Selected) {
-        if (!up_state && !down_state && right_state && left_state) {
+        if (up_state && down_state && !right_state && !left_state) {
             _state = State::Choose;
         }
         else if (!up_state && down_state && !right_state && !left_state) {
-            _outputs[_pos].set(0);
+            _outputs[_pos].dec();
         }
         else if (up_state && !down_state && !right_state && !left_state) {
-            _outputs[_pos].set(80);
+            _outputs[_pos].inc();
         }
     }
 
-    printf("State: %d \n", _state);
+    
 
     return ret;
 }

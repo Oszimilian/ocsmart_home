@@ -8,8 +8,14 @@ Output::Output(pin_t output, pin_t signal, MyMqtt *mqtt, std::string name) :
     _signal(signal),
     _mqtt(mqtt),
     _name(name),
-    _value(50)
+    _value(0),
+    _max_pwm(100)
 {
+}
+
+int Output::init(uint8_t max_pwm) {
+    _max_pwm = max_pwm;
+    init();
 }
 
 int Output::init() {
@@ -51,9 +57,17 @@ int Output::init() {
     return ret;
 }
 
+void Output::inc() {
+    set(_value + 10);
+}
+
+void Output::dec() {
+    set(_value - 10);
+}
+
 int Output::set(uint16_t value) {
     int ret = 0;
-    if (value < 100) {
+    if (value < _max_pwm && value >= 0) {
         _value = value;
     } else {
         ret = -1;
@@ -64,7 +78,7 @@ int Output::set(uint16_t value) {
 void Output::update() {
     pwm_write(_output, _value*10);
 
-    _publisher->publish(MqttMsg(_output));
+    _publisher->publish(MqttMsg(_value));
 }
 
 void Output::select() {

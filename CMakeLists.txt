@@ -9,6 +9,7 @@ target_sources(app PRIVATE
     src/pwm.cpp
     src/output.cpp
     src/cross.cpp
+    src/debounce.cpp
 )
 
 target_link_directories(app PUBLIC src/)

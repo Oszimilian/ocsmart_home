@@ -21,6 +21,9 @@ class Output {
         void toggle();
         int init();
         void update();
+        int init(uint8_t max_pwm);
+        void inc();
+        void dec();
 
     private:
         pin_t _output;
@@ -29,6 +32,7 @@ class Output {
         MyMqtt *_mqtt;
         MyMqttPublish *_publisher;
         uint8_t _value;
+        uint8_t _max_pwm;
 
 };
 

@@ -37,6 +37,9 @@ struct k_thread mqtt_thread;
 
 
 
+K_THREAD_STACK_DEFINE(mqtt_client_thread_stack, 2048);
+struct k_thread mqtt_client_thread;
+
 
 
 
@@ -52,8 +55,9 @@ Output outputs[] = {
 
 Cross left_cross(
 	PIN('G', 12),
-	PIN('G', 1),
-	PIN('G', 15),
+	
+	PIN('D', 9),
+	PIN('E', 6),
 	PIN('G', 9),
 	outputs,
 	sizeof(outputs) / sizeof(outputs[0])
@@ -118,18 +122,37 @@ int main(void)
 	k_thread_name_set(mqtt_t_id, "MQTT Client");
 
 
+	/**
+	 * Create thread which runs the mqtt_client
+	 */
+    k_tid_t mqtt_client_id = k_thread_create(&mqtt_client_thread,
+										mqtt_client_thread_stack,
+										K_THREAD_STACK_SIZEOF(mqtt_client_thread_stack),
+										[](void *p1, void *p2, void *p3) {
+											for (;;) {
+												for (int i = 0; i < sizeof(outputs) / sizeof(outputs[0]); i++) {
+													outputs[i].update();
+												}
+												k_sleep(K_MSEC(500));
+											}
+										},
+										NULL,
+										NULL,
+										NULL,
+										5,
+										0,
+										K_NO_WAIT);
+
+	k_thread_name_set(mqtt_client_id, "Client");
+
+
 
 
 
 	for(;;) {
 
-		for (int i = 0; i < sizeof(outputs) / sizeof(outputs[0]); i++) {
-			outputs[i].update();
-		}
 		left_cross.update();
-
-
-		k_sleep(K_MSEC(500));
+		k_sleep(K_MSEC(20));
 	}
 
 	return 0;

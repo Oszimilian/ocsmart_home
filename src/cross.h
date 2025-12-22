@@ -2,6 +2,7 @@
 #define _CROSS_H_
 
 #include <inttypes.h>
+#include "debounce.h"
 
 typedef uint16_t pin_t;
 
@@ -33,7 +34,11 @@ class Cross {
 
         enum State _state = State::Idle;
         
-        uint8_t _pos = 0;
+        int _pos = 0;
+
+        uint8_t _blinky_delay = 0;
+
+        Debounce _debounce;
 };
 
 #endif
