@@ -42,6 +42,7 @@ int Cross::init() {
     ret = _debounce.add(_left);
     HANDLE_EXIT(ret);
 
+    return ret;
 }
 
 void Cross::sleep() {
@@ -67,15 +68,7 @@ int Cross::update() {
     ret = _debounce.get(_left, &left_state);
     HANDLE_EXIT(ret);
 
-    /*
-    printf("UP: %d \n", up_state);
-    printf("DOWN: %d \n", down_state);
-    printf("RIGHT: %d \n", right_state);
-    printf("LEFT: %d \n", left_state);
-    printf("POS: %d \n", _pos);
-    printf("State: %d \n", _state);
-    printf("----------------------------- \n");
-    */
+
     if (_state == State::Idle) {
         if (up_state || down_state || right_state || left_state) {
             _state = State::Choose;

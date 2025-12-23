@@ -14,48 +14,56 @@ Output::Output(pin_t output, pin_t signal, MyMqtt *mqtt, std::string name) :
 }
 
 int Output::init(uint8_t max_pwm) {
-    _max_pwm = max_pwm;
-    init();
-}
-
-int Output::init() {
     int ret = 0;
 
-    std::string publisher_name = _name;
-    publisher_name += "/state";
-    _publisher = _mqtt->add_publisher(publisher_name.c_str());
+    _max_pwm = max_pwm;
 
-    std::string subscriber_name = _name;
-    subscriber_name += "/set";
-    _mqtt->add_subscriber(subscriber_name.c_str(), [this](const MqttMsg& msg) {
-		int msg_value = 0;
-		int len;
-		char* payload;
-		msg.get(&payload, &len);
-		for (int i = 0; i < len; i++) {
-			if (payload[i] >= '0' && payload[i] <= '9') {
-				msg_value += pow(10, len - i - 1) * (uint8_t)(payload[i] - '0'); 
-				
-			}
-		}
+    
+    if (_mqtt != NULL) {
+        
+        std::string publisher_name = _name;
+        publisher_name += "/state";
+        _publisher = _mqtt->add_publisher(publisher_name.c_str());
+        
+        
+        std::string subscriber_name = _name;
+        subscriber_name += "/set";
+        _mqtt->add_subscriber(subscriber_name.c_str(), [this](const MqttMsg& msg) {
+            int msg_value = 0;
+            int len;
+            char* payload;
+            msg.get(&payload, &len);
+            for (int i = 0; i < len; i++) {
+                if (payload[i] >= '0' && payload[i] <= '9') {
+                    msg_value += pow(10, len - i - 1) * (uint8_t)(payload[i] - '0'); 
+                    
+                }
+            }
 
-        _value = msg_value;
+            _value = msg_value;
 
-        printf("Value: %d \n", msg_value);
+            printf("Value: %d \n", msg_value);
 
-        return 0;
-    });
+            return 0;
+        });
+        
 
+    }
+
+    
+
+    
     ret = gpio_init(_signal, OUTPUT);
     HANDLE_EXIT(ret);
 
     ret = pwm_init(_output, 1000);
     HANDLE_EXIT(ret);
-
-
+    
 
     return ret;
 }
+
+
 
 void Output::inc() {
     set(_value + 10);
@@ -78,7 +86,9 @@ int Output::set(uint16_t value) {
 void Output::update() {
     pwm_write(_output, _value*10);
 
-    _publisher->publish(MqttMsg(_value));
+    if (_mqtt != NULL) {
+        _publisher->publish(MqttMsg(_value));
+    }
 }
 
 void Output::select() {

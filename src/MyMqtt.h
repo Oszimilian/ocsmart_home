@@ -165,7 +165,7 @@ class MyMqtt {
         MyMqttPublish* add_publisher(const char* topic);
         void show();
         int run();
-        void runner();
+        int runner();
 
     private:
         /**
@@ -177,7 +177,7 @@ class MyMqtt {
         /**
          * Functions for subscribing to messages
          */
-        void add_subscribers();
+        int add_subscribers();
         int read_payload(struct mqtt_client *c, size_t length);
         void callback_msg_reseived(struct mqtt_client *const client, const struct mqtt_evt *evt);
         void callback_pingresp(struct mqtt_client *const client, const struct mqtt_evt *evt);

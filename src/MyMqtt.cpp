@@ -1,5 +1,6 @@
 #include "MyMqtt.h"
 #include "string.h"
+#include "handle.h"
 
 
 #include <zephyr/logging/log.h>
@@ -60,6 +61,8 @@ MyMqttPublish* MyMqtt::add_publisher(const char *topic) {
     tmp._topic(topic);
     tmp._topic.assign_mqtt_utf8(&tmp._param.message.topic.topic);
 
+    LOG_INF("Add Publisher(%d) = %s", _publisher_insert_pos, topic);
+
     return &_publisher[_publisher_insert_pos++];
 
 }
@@ -94,6 +97,8 @@ int MyMqtt::add_subscriber(const char *topic, const std::function<int (const Mqt
         .qos = MQTT_QOS_1_AT_LEAST_ONCE
     };
 
+    LOG_INF("Add Subscriber(%d) = %s", _subscriber_insert_pos, topic);
+
     _subscriber_insert_pos++;
 
     return rc;
@@ -102,15 +107,18 @@ int MyMqtt::add_subscriber(const char *topic, const std::function<int (const Mqt
 /**
  * @brief finally adds all subscribers to backend after connection
  */
-void MyMqtt::add_subscribers() {
-
+int MyMqtt::add_subscribers() {
+    int ret = 0;
     const struct mqtt_subscription_list subscription_list = {
 		.list = _subcriber_topics,
 		.list_count = _subscriber_insert_pos,
 		.message_id = 1234
 	};
 
-    mqtt_subscribe(&_client_ctx, &subscription_list);
+
+    ret = mqtt_subscribe(&_client_ctx, &subscription_list);
+
+    return ret;
 }
 
 /***
@@ -304,7 +312,7 @@ int MyMqtt::wait(int timeout) {
  * @return returns 0 in case of success
  */
 int MyMqtt::connect() {
-    int rc = -1;
+    int rc = 0;
 
     for (uint8_t i = 0; i < _connection_tries; i++) {
         if (_connected == true) {
@@ -336,7 +344,11 @@ int MyMqtt::connect() {
         }
     }
 
-    if (_connected == true) rc = 0;
+    if (_connected == true) {
+        rc = 0;
+    } else {
+        rc = -1;
+    }
 
     return rc;
 }
@@ -609,12 +621,15 @@ int MyMqtt::handle_publish() {
 /***
  * @brief Main runner function
  */
-void MyMqtt::runner() {
-
+int MyMqtt::runner() {
+    int rc = 0;
     while(1) {
-        int rc = 0;
-        connect();
-        add_subscribers();
+        
+        rc = connect();
+        HANDLE_EXIT(rc);
+
+        rc = add_subscribers();
+        HANDLE_EXIT(rc);
 
         printf("Connect State: %d \n", _connected);
 
@@ -653,6 +668,8 @@ void MyMqtt::runner() {
 
         k_sleep(K_MSEC(5000));
     }
+
+    return rc = 0;
 }
 
 

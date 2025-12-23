@@ -19,7 +19,6 @@ class Output {
         void select();
         void deselct();
         void toggle();
-        int init();
         void update();
         int init(uint8_t max_pwm);
         void inc();

@@ -30,9 +30,11 @@ LOG_MODULE_REGISTER(ocsmart, LOG_LEVEL_DBG);
 void init_error(const char* func);
 #define HANDLE_INIT(rc) if(rc != 0) init_error(__func__)
 
+#define SIZEOF_ARRAY(arr) (int)(sizeof(arr) / sizeof(arr[0]))
+//#define SIZEOF_ARRAY(arr) 3
 
 
-K_THREAD_STACK_DEFINE(mqtt_thread_stack, 2048);
+K_THREAD_STACK_DEFINE(mqtt_thread_stack, 4096);
 struct k_thread mqtt_thread;
 
 
@@ -47,21 +49,8 @@ struct k_thread mqtt_client_thread;
 
 MyMqtt mymqtt;
 
-Output outputs[] = {
-	Output(PIN('E', 13), PIN('D', 0), &mymqtt, "Q1"),
-	Output(PIN('E', 11), PIN('D', 1), &mymqtt, "Q2")
-};
 
 
-Cross left_cross(
-	PIN('G', 12),
-	
-	PIN('D', 9),
-	PIN('E', 6),
-	PIN('G', 9),
-	outputs,
-	sizeof(outputs) / sizeof(outputs[0])
-);
 
 
 int main(void)
@@ -73,12 +62,34 @@ int main(void)
 
 	wait_for_network();
 
+	Output outputs[] = {
+		Output(PIN('E', 13), PIN('D', 0), &mymqtt, "Q1"),
+		Output(PIN('E', 11), PIN('D', 1), &mymqtt, "Q2"),
+		Output(PIN('E', 14), PIN('F', 9), &mymqtt, "Q3"),
+		Output(PIN('E', 9), PIN('B', 1), &mymqtt, "Q4"),
+		Output(PIN('D', 15), PIN('F', 8), &mymqtt, "Q5"),
+		Output(PIN('D', 14), PIN('B', 2), &mymqtt, "Q6")
+		
+	};
+
+
+
+	Cross left_cross(
+		PIN('G', 12),
+		PIN('D', 9),
+		PIN('E', 6),
+		PIN('G', 9),
+		outputs,
+		SIZEOF_ARRAY(outputs)
+	);
+
 
 
 
 	/**
 	 * Configure and build MQTTClient
 	 */
+	
 	MyMqttBuilder(mymqtt)
 		.set_broker("192.168.10.128", 1883)
 		.set_client_id("siogw")
@@ -86,30 +97,35 @@ int main(void)
 		.set_host_name("localhost")
 		.set_connection_tries(10)
 		.build();
+	
 
-
-	for (int i = 0; i < sizeof(outputs) / sizeof(outputs[0]); i++) {
-		HANDLE_INIT(outputs[i].init());
+	
+	for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
+		HANDLE_INIT(outputs[i].init(80));
 	}
 
-	left_cross.init();
-
-
-
-
-
+	HANDLE_INIT(left_cross.init());
+	
 
 	/**
 	 * Create thread which runs the mqtt_client
 	 */
+	
     k_tid_t mqtt_t_id = k_thread_create(&mqtt_thread,
 										mqtt_thread_stack,
 										K_THREAD_STACK_SIZEOF(mqtt_thread_stack),
 										[](void *p1, void *p2, void *p3) {
 											MyMqtt* self = static_cast<MyMqtt*>(p1);
-											k_sleep(K_MSEC(3000));
+											int ret = 0;
 											if (self) {
-												self->runner();
+												ret = self->runner();
+											}
+
+											while (true) {
+												if (ret != 0) {
+													LOG_ERR("Failed to run mqtt runner ");
+												}
+												k_sleep(K_MSEC(1000));
 											}
 										},
 										&mymqtt,
@@ -120,39 +136,47 @@ int main(void)
 										K_NO_WAIT);
 
 	k_thread_name_set(mqtt_t_id, "MQTT Client");
-
+	
 
 	/**
 	 * Create thread which runs the mqtt_client
 	 */
+	
     k_tid_t mqtt_client_id = k_thread_create(&mqtt_client_thread,
-										mqtt_client_thread_stack,
+										mqtt_client_thread_stack,	
 										K_THREAD_STACK_SIZEOF(mqtt_client_thread_stack),
 										[](void *p1, void *p2, void *p3) {
+											Output* outputs = static_cast<Output*>(p1);
+
+
 											for (;;) {
-												for (int i = 0; i < sizeof(outputs) / sizeof(outputs[0]); i++) {
+												for (int i = 0; i < 6; i++) {
 													outputs[i].update();
+											
 												}
 												k_sleep(K_MSEC(500));
 											}
 										},
+										outputs,
 										NULL,
 										NULL,
-										NULL,
-										5,
+										6,
 										0,
 										K_NO_WAIT);
 
 	k_thread_name_set(mqtt_client_id, "Client");
-
+							
 
 
 
 
 	for(;;) {
 
+		
 		left_cross.update();
+		
 		k_sleep(K_MSEC(20));
+		
 	}
 
 	return 0;
