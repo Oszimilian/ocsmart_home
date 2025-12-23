@@ -646,7 +646,7 @@ int MyMqtt::runner() {
             }
 
 
-            rc = process(500);
+            rc = process(20);
             if (rc < 0) {
                 LOG_ERR("PROCESS Failed");
                 break;

@@ -63,6 +63,7 @@ int pwm_get_af_from_pinid(pin_t pin_id, uint32_t* af) {
         case PIN('B', 4): *af = GPIO_AF2_TIM3; break; //CH1
         case PIN('C', 8): *af = GPIO_AF2_TIM3; break; //CH3
         case PIN('C', 9): *af = GPIO_AF2_TIM3; break; //CH4
+        case PIN('C', 6): *af = GPIO_AF2_TIM3; break;
         case PIN('D', 12): *af = GPIO_AF2_TIM4; break; //CH1
         case PIN('D', 13): *af = GPIO_AF2_TIM4; break; //CH2
         case PIN('D', 14): *af = GPIO_AF2_TIM4; break; //CH3
@@ -71,6 +72,7 @@ int pwm_get_af_from_pinid(pin_t pin_id, uint32_t* af) {
         case PIN('E', 11): *af = GPIO_AF1_TIM1; break; //CH2
         case PIN('E', 13): *af = GPIO_AF1_TIM1; break; //CH3
         case PIN('E', 14): *af = GPIO_AF1_TIM1; break; //CH4
+        case PIN('A', 5): *af = GPIO_AF1_TIM2; break;
 
 
         default:

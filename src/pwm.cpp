@@ -7,12 +7,14 @@ int pwm_rcc_init_from_pinid(pin_t pin_id) {
     switch (pin_id) {
         case PIN('A', 3):
         case PIN('B', 3):
+        case PIN('A', 5):
             __HAL_RCC_TIM2_CLK_ENABLE();
             break;
 
         case PIN('B', 4):
         case PIN('C', 8):
         case PIN('C', 9):
+        case PIN('C', 6):
             __HAL_RCC_TIM3_CLK_ENABLE();
             break;
 
@@ -49,6 +51,7 @@ int pwm_get_tim_from_pinid(pin_t pin_id, uint32_t *tim) {
         case PIN('B', 4): *tim = (uint32_t)TIM3; break; //CH1
         case PIN('C', 8): *tim = (uint32_t)TIM3; break; //CH3
         case PIN('C', 9): *tim = (uint32_t)TIM3; break; //CH4
+        case PIN('C', 6): *tim = (uint32_t)TIM3; break; //CH1
         case PIN('D', 12): *tim = (uint32_t)TIM4; break; //CH1
         case PIN('D', 13): *tim = (uint32_t)TIM4; break; //CH2
         case PIN('D', 14): *tim = (uint32_t)TIM4; break; //CH3
@@ -57,6 +60,7 @@ int pwm_get_tim_from_pinid(pin_t pin_id, uint32_t *tim) {
         case PIN('E', 11): *tim = (uint32_t)TIM1; break; //CH2
         case PIN('E', 13): *tim = (uint32_t)TIM1; break; //CH3
         case PIN('E', 14): *tim = (uint32_t)TIM1; break; //CH4
+        case PIN('A', 5): *tim = (uint32_t)TIM2; break;
 
         default:
             ret = -1;
@@ -75,6 +79,8 @@ int pwm_get_channel_from_pinid(pin_t pin_id, uint32_t *channel) {
         case PIN('B', 4):
         case PIN('D', 12):
         case PIN('E', 9):
+        case PIN('C', 6):
+        case PIN('A', 5):
             *channel = (uint32_t)TIM_CHANNEL_1; 
             break;
 
@@ -125,9 +131,9 @@ int pwm_init(pin_t pin_id, uint32_t frequency) {
     HANDLE_EXIT(ret);
 
     timer.Instance = (TIM_TypeDef*)tim;
-    timer.Init.Prescaler = 84 - 1;     // 84 MHz / 84 = 1 MHz
+    timer.Init.Prescaler = 60 - 1;     // 84 MHz / 84 = 1 MHz
     timer.Init.CounterMode = TIM_COUNTERMODE_UP;
-    timer.Init.Period = 1000 - 1;      // 1 MHz / 1000 = 1 kHz PWM
+    timer.Init.Period = 1001 - 1;      // 1 MHz / 1000 = 1 kHz PWM
     timer.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
     timer.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
     
@@ -166,7 +172,7 @@ int pwm_write(pin_t pin_id, uint16_t value) {
     ret = pwm_get_channel_from_pinid(pin_id, &channel);
     HANDLE_EXIT(ret);
 
-    if (value >= 0 && value < 1000) {
+    if (value >= 0 && value <= 1000) {
         TIM_TypeDef* tmp = (TIM_TypeDef*)tim;
         switch(channel) {
             case TIM_CHANNEL_1: tmp->CCR1 = value; break;

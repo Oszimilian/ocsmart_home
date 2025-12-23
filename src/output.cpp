@@ -52,13 +52,15 @@ int Output::init(uint8_t max_pwm) {
 
     
 
-    
-    ret = gpio_init(_signal, OUTPUT);
-    HANDLE_EXIT(ret);
+    if (_signal != PIN('Z', 0)) {
+        ret = gpio_init(_signal, OUTPUT);
+        HANDLE_EXIT(ret);
+    }
+
 
     ret = pwm_init(_output, 1000);
     HANDLE_EXIT(ret);
-    
+
 
     return ret;
 }
@@ -75,7 +77,7 @@ void Output::dec() {
 
 int Output::set(uint16_t value) {
     int ret = 0;
-    if (value < _max_pwm && value >= 0) {
+    if (value <= _max_pwm && value >= 0) {
         _value = value;
     } else {
         ret = -1;
@@ -84,7 +86,9 @@ int Output::set(uint16_t value) {
 }
 
 void Output::update() {
+
     pwm_write(_output, _value*10);
+
 
     if (_mqtt != NULL) {
         _publisher->publish(MqttMsg(_value));
@@ -92,13 +96,19 @@ void Output::update() {
 }
 
 void Output::select() {
-    gpio_write(_signal, GPIO_ON);
+    if (_signal != PIN('Z', 0)) {
+        gpio_write(_signal, GPIO_ON);
+    }
 }
 
 void Output::deselct() {
-    gpio_write(_signal, GPIO_OFF);
+    if (_signal != PIN('Z', 0)) {
+        gpio_write(_signal, GPIO_OFF);
+    }
 }
 
 void Output::toggle() {
-    gpio_write(_signal, GPIO_TOGGLE);
+    if (_signal != PIN('Z', 0)) {
+        gpio_write(_signal, GPIO_TOGGLE);
+    }
 }

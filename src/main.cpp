@@ -23,6 +23,7 @@ LOG_MODULE_REGISTER(ocsmart, LOG_LEVEL_DBG);
 #include "pwm.h"
 #include "output.h"
 #include "cross.h"
+#include "chain.h"
 
 
 
@@ -41,6 +42,9 @@ struct k_thread mqtt_thread;
 
 K_THREAD_STACK_DEFINE(mqtt_client_thread_stack, 2048);
 struct k_thread mqtt_client_thread;
+
+K_THREAD_STACK_DEFINE(chain_stack, 2048);
+struct k_thread chain_stack_thread;
 
 
 
@@ -62,18 +66,29 @@ int main(void)
 
 	wait_for_network();
 
+	
 	Output outputs[] = {
+		
 		Output(PIN('E', 13), PIN('D', 0), &mymqtt, "Q1"),
 		Output(PIN('E', 11), PIN('D', 1), &mymqtt, "Q2"),
 		Output(PIN('E', 14), PIN('F', 9), &mymqtt, "Q3"),
 		Output(PIN('E', 9), PIN('B', 1), &mymqtt, "Q4"),
 		Output(PIN('D', 15), PIN('F', 8), &mymqtt, "Q5"),
-		Output(PIN('D', 14), PIN('B', 2), &mymqtt, "Q6")
+		Output(PIN('D', 14), PIN('B', 2), &mymqtt, "Q6"),
+		Output(PIN('D', 12), PIN('E', 5), &mymqtt, "Q7"),
+		Output(PIN('D', 13), PIN('E', 3), &mymqtt, "Q8"),
+		Output(PIN('A', 3), PIN('E', 4), &mymqtt, "Q9"),
 		
+		//Output(PIN('C', 8), PIN('E', 2), &mymqtt, "Q10")
+
 	};
 
 
 
+	
+
+
+	
 	Cross left_cross(
 		PIN('G', 12),
 		PIN('D', 9),
@@ -82,7 +97,7 @@ int main(void)
 		outputs,
 		SIZEOF_ARRAY(outputs)
 	);
-
+	
 
 
 
@@ -105,6 +120,26 @@ int main(void)
 	}
 
 	HANDLE_INIT(left_cross.init());
+
+	
+	Chain chain(
+		Output(PIN('C', 6), PIN('Z', 0), NULL, "PMWA"),
+		Output(PIN('A', 5), PIN('Z', 0), NULL, "PMWB"),
+		&mymqtt,
+		"CHAIN"
+	);
+
+	HANDLE_INIT(chain.init(100));
+
+	mymqtt.add_subscriber("off", [&outputs, &chain](const MqttMsg& msg) {
+		for (int i = 0; i < 10; i++) {
+			outputs[i].set(0);
+		}
+
+		chain.set(0);
+
+		return 0;
+	});
 	
 
 	/**
@@ -131,7 +166,7 @@ int main(void)
 										&mymqtt,
 										NULL,
 										NULL,
-										5,
+										1,
 										0,
 										K_NO_WAIT);
 
@@ -150,7 +185,7 @@ int main(void)
 
 
 											for (;;) {
-												for (int i = 0; i < 6; i++) {
+												for (int i = 0; i < 10; i++) {
 													outputs[i].update();
 											
 												}
@@ -165,6 +200,30 @@ int main(void)
 										K_NO_WAIT);
 
 	k_thread_name_set(mqtt_client_id, "Client");
+
+
+	
+										
+    k_tid_t chain_id = k_thread_create(&chain_stack_thread,
+										chain_stack,	
+										K_THREAD_STACK_SIZEOF(chain_stack),
+										[](void *p1, void *p2, void *p3) {
+											Chain* chain = static_cast<Chain*>(p1);
+
+
+											for (;;) {
+												chain->update();
+												k_sleep(K_MSEC(1));
+											}
+										},
+										&chain,
+										NULL,
+										NULL,
+										6,
+										0,
+										K_NO_WAIT);
+
+	k_thread_name_set(chain_id, "Chain");
 							
 
 
