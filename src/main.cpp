@@ -24,6 +24,7 @@ LOG_MODULE_REGISTER(ocsmart, LOG_LEVEL_DBG);
 #include "output.h"
 #include "cross.h"
 #include "chain.h"
+#include "onoff.h"
 
 
 
@@ -66,9 +67,9 @@ Output outputs[] = {
 	Output(PIN('E', 14), PIN('F', 8), &mymqtt, "Q3"),
 	Output(PIN('E', 9), PIN('B', 2), &mymqtt, "Q4"),
 	Output(PIN('D', 15), PIN('E', 5), &mymqtt, "Q5"),
-	Output(PIN('D', 14), PIN('E', 3), &mymqtt, "Q6"),
-	Output(PIN('D', 12), PIN('E', 4), &mymqtt, "Q7"),
-	Output(PIN('D', 13), PIN('E', 2), &mymqtt, "Q8")
+	//Output(PIN('D', 14), PIN('E', 3), &mymqtt, "Q6"),
+	//Output(PIN('D', 12), PIN('E', 4), &mymqtt, "Q7"),
+	//Output(PIN('D', 13), PIN('E', 2), &mymqtt, "Q8")
 };
 
 
@@ -122,24 +123,25 @@ int main(void)
 	HANDLE_INIT(chain.init(100));
 
 
-
-
-	mymqtt.add_subscriber("off", [&outputs, &chain](const MqttMsg& msg) {
-		for (int i = 0; i < 10; i++) {
-			outputs[i].set(0);
+	OnOff onoff(
+		&mymqtt,
+		PIN('D', 6),  //R - R
+		PIN('D', 7),   //R - L
+		[&outputs, &chain]() {
+			for (int i = 0; i < 10; i++) {
+				outputs[i].set(60);
+			}
+			chain.set(30);
+		},
+		[&outputs, &chain]() {
+			for (int i = 0; i < 10; i++) {
+				outputs[i].set(0);
+			}
+			chain.set(0);
 		}
-		chain.set(0);
-		return 0;
-	});
+	);
 
-
-	mymqtt.add_subscriber("on", [&outputs, &chain](const MqttMsg& msg) {
-		for (int i = 0; i < 10; i++) {
-			outputs[i].set(60);
-		}
-		chain.set(60);
-		return 0;
-	});
+	HANDLE_INIT(onoff.init());
 
 	
 
@@ -209,7 +211,6 @@ int main(void)
 										[](void *p1, void *p2, void *p3) {
 											Chain* chain = static_cast<Chain*>(p1);
 
-
 											for (;;) {
 												chain->update();
 												k_sleep(K_MSEC(1));
@@ -232,6 +233,7 @@ int main(void)
 
 		
 		left_cross.update();
+		onoff.update();
 		
 		k_sleep(K_MSEC(20));
 		
