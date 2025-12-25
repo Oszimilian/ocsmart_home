@@ -3,10 +3,12 @@
 
 #include <inttypes.h>
 #include "debounce.h"
+#include "twice.h"
 
 typedef uint16_t pin_t;
 
 class Output;
+
 
 enum State {
     Idle,
@@ -39,6 +41,7 @@ class Cross {
         uint8_t _blinky_delay = 0;
 
         Debounce _debounce;
+        Twice _twice;
 };
 
 #endif

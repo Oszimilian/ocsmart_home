@@ -11,6 +11,7 @@ target_sources(app PRIVATE
     src/cross.cpp
     src/debounce.cpp
     src/chain.cpp
+    src/twice.cpp
 )
 
 target_link_directories(app PUBLIC src/)

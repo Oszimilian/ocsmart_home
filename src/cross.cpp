@@ -2,7 +2,7 @@
 #include "output.h"
 #include "gpio.h"
 #include "handle.h"
-
+#include "twice.h"
 
 Cross::Cross(pin_t up, pin_t down, pin_t right, pin_t left, Output *ouputs, int output_size):
     _up(up),
@@ -10,7 +10,8 @@ Cross::Cross(pin_t up, pin_t down, pin_t right, pin_t left, Output *ouputs, int 
     _right(right),
     _left(left),
     _outputs(ouputs),
-    _output_size(output_size)
+    _output_size(output_size),
+    _twice(up, down, 10)
 {
 
 }
@@ -42,6 +43,9 @@ int Cross::init() {
     ret = _debounce.add(_left);
     HANDLE_EXIT(ret);
 
+    ret = _twice.init();
+    HANDLE_EXIT(ret);
+
     return ret;
 }
 
@@ -51,6 +55,7 @@ void Cross::sleep() {
 
 int Cross::update() {
     bool up_state, down_state, right_state, left_state;
+    bool pressed_twice;
     int ret = 0;
 
     ret = _debounce.update();
@@ -67,6 +72,8 @@ int Cross::update() {
 
     ret = _debounce.get(_left, &left_state);
     HANDLE_EXIT(ret);
+
+    pressed_twice = _twice.get();
 
 
     if (_state == State::Idle) {
@@ -95,7 +102,7 @@ int Cross::update() {
     }
 
     if (_state == State::Choose) {
-        if (up_state && down_state && !right_state && !left_state) {
+        if (pressed_twice) {
             _state = State::Selected;
             return ret;
         }
@@ -116,7 +123,7 @@ int Cross::update() {
     }
 
     if (_state == State::Selected) {
-        if (up_state && down_state && !right_state && !left_state) {
+        if (pressed_twice) {
             _state = State::Choose;
         }
         else if (!up_state && down_state && !right_state && !left_state) {
