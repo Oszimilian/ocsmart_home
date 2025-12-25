@@ -33,6 +33,8 @@ class Output {
         uint8_t _value;
         uint8_t _max_pwm;
 
+        uint8_t _delay = 100;
+
 };
 
 

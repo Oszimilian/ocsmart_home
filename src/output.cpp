@@ -58,8 +58,11 @@ int Output::init(uint8_t max_pwm) {
     }
 
 
-    ret = pwm_init(_output, 1000);
-    HANDLE_EXIT(ret);
+    if (_output != PIN('Z', 0)) {
+        ret = pwm_init(_output, 1000);
+        HANDLE_EXIT(ret);
+    }
+
 
 
     return ret;
@@ -87,12 +90,22 @@ int Output::set(uint16_t value) {
 
 void Output::update() {
 
-    pwm_write(_output, _value*10);
-
+    if (_output != PIN('Z', 0)) {
+        pwm_write(_output, _value*10);
+    }
+    
 
     if (_mqtt != NULL) {
-        _publisher->publish(MqttMsg(_value));
+        if (_delay == 0) {
+            _publisher->publish(MqttMsg(_value));
+        }
+        
+        _delay++;
+        if (_delay == 1000) {
+            _delay = 0;
+        }
     }
+
 }
 
 void Output::select() {

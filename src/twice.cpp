@@ -39,7 +39,6 @@ bool Twice::get() {
     
 
     if (_state == TwiceState::Idle) {
-        printf("State: IDLE a: %d b: %d\n", a, b);
 
         _diff = 0;
 
@@ -60,7 +59,6 @@ bool Twice::get() {
         }
     }
     else if (_state == TwiceState::WaitForB) {
-        printf("State: WaitForB a: %d b: %d\n", a, b);
 
         if (fabs(_diff) < _cut_off) {
             if (b) {
@@ -75,7 +73,6 @@ bool Twice::get() {
         }
     }
     else if (_state == TwiceState::WaitForA) {
-        printf("State: WaitForA a: %d b: %d\n", a, b);
 
         if (fabs(_diff) < _cut_off) {
             if (a) {
@@ -89,8 +86,6 @@ bool Twice::get() {
             _state = TwiceState::Idle;
         }
     }
-
-    printf("TWICE: %d \n", _pressed_twice);
 
     return _pressed_twice;
 }
