@@ -190,7 +190,7 @@ int main(void)
 													outputs[i].update();
 											
 												}
-												k_sleep(K_MSEC(500));
+												k_sleep(K_MSEC(1));
 											}
 										},
 										NULL,

@@ -2,6 +2,7 @@
 #include "gpio.h"
 #include "pwm.h"
 #include "handle.h"
+#include "stdlib.h"
 
 Output::Output(pin_t output, pin_t signal, MyMqtt *mqtt, std::string name) : 
     _output(output), 
@@ -18,6 +19,8 @@ int Output::init(uint8_t max_pwm) {
 
     _max_pwm = max_pwm;
 
+    srand(1000);
+
     
     if (_mqtt != NULL) {
         
@@ -33,16 +36,22 @@ int Output::init(uint8_t max_pwm) {
             int len;
             char* payload;
             msg.get(&payload, &len);
-            for (int i = 0; i < len; i++) {
-                if (payload[i] >= '0' && payload[i] <= '9') {
-                    msg_value += pow(10, len - i - 1) * (uint8_t)(payload[i] - '0'); 
-                    
+
+            if (strcmp(payload, "-1") == 0) {
+                this->_state = OutputState::Random;
+                this->_behave._state = RandomState::CreateRandValue;
+                printf("Start Random Output \n");
+            } else {
+                for (int i = 0; i < len; i++) {
+                    if (payload[i] >= '0' && payload[i] <= '9') {
+                        msg_value += pow(10, len - i - 1) * (uint8_t)(payload[i] - '0'); 
+                        
+                    }
                 }
+                this->_state = OutputState::Idle;
+                _value = msg_value;
+                printf("Value: %d \n", msg_value);
             }
-
-            _value = msg_value;
-
-            printf("Value: %d \n", msg_value);
 
             return 0;
         });
@@ -88,7 +97,54 @@ int Output::set(uint16_t value) {
     return ret;
 }
 
+void Output::update_random() {
+    
+
+    if (_behave._state == RandomState::CreateRandValue) {
+
+        _behave._value = rand() % _max_pwm;
+        _behave._target_delay = rand() % 5;
+        _behave._delay = _behave._target_delay;
+        _behave._state = RandomState::WaitDelay;
+    }
+    else if (_behave._state == RandomState::WaitDelay) {
+
+        if (_behave._delay == 0) {
+            _behave._state = RandomState::SetNewValue;
+        } else {
+            _behave._delay--;
+            _behave._state = RandomState::WaitDelay;
+        }
+    }
+    else if (_behave._state == RandomState::SetNewValue) {
+
+        if (_behave._value == _value) {
+            _behave._state = RandomState::Finished;
+        } else {
+            if (_behave._value > _value) {
+                _value++;
+                _behave._delay = _behave._target_delay;
+                _behave._state = RandomState::WaitDelay;
+            }
+            else if (_behave._value < _value) {
+                _value--;
+                _behave._delay = _behave._target_delay;
+                _behave._state = RandomState::WaitDelay;
+            }
+        }
+    }
+    else if (_behave._state == RandomState::Finished) {
+
+        _behave._state = RandomState::CreateRandValue;
+    }
+}
+
 void Output::update() {
+
+    if (_state == OutputState::Random) {
+        update_random();
+    }
+
 
     if (_output != PIN('Z', 0)) {
         pwm_write(_output, _value*10);
@@ -101,7 +157,7 @@ void Output::update() {
         }
         
         _delay++;
-        if (_delay == 1000) {
+        if (_delay == 2000) {
             _delay = 0;
         }
     }
