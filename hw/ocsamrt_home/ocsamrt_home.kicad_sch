@@ -5244,7 +5244,7 @@
 		)
 		(uuid "2c42e124-cf5d-4974-ac20-946c32e1a269")
 	)
-	(text "Pinbelegung (Firmware src/main.cpp = massgeblich, * = noch nicht in FW)\n\nQ1_PWM         PE13  CN12-55\nQ2_PWM         PE11  CN12-56\nQ3_PWM         PE14  CN12-51\nQ4_PWM         PE9   CN12-52\nQ5_PWM         PD15  CN12-48\nQ6_PWM         PD14  CN12-46\nQ7_PWM         PD12  CN12-43\nQ8_PWM         PD13  CN12-41\n*Q9_PWM         PA3   CN12-37\n*Q12_PWM        PB10  CN12-25\n*Q10_PWM        PB3   CN12-31\n*Q11_PWM        PB4   CN12-27\nQ1_SEL         PF9   CN11-56\nQ2_SEL         PB1   CN12-24\nQ3_SEL         PF8   CN11-54\nQ4_SEL         PB2   CN12-22\nQ5_SEL         PE5   CN11-50\nQ6_SEL         PE3   CN11-47\nQ7_SEL         PE4   CN11-48\nQ8_SEL         PE2   CN11-46\n*Q9_SEL         PA4   CN11-32\n*Q10_SEL        PD11  CN12-45\n*Q11_SEL        PE10  CN12-47\n*Q12_SEL        PE12  CN12-49\nCROSS_UP       PG12  CN11-65\nCROSS_DOWN     PD9   CN11-69\nCROSS_RIGHT    PE6   CN11-62\nCROSS_LEFT     PG9   CN11-63\nCHAIN_PWM_A    PC6   CN12-4\nCHAIN_PWM_B    PA5   CN12-11\nCHAIN_UP       PG10  CN11-66\nCHAIN_DOWN     PD5   CN11-41\nCHAIN_OC_IN    PB0   CN11-34\nCHAIN_OC_OUT   PF7   CN11-11\n*CHAIN_LED      PF6   CN11-9\n*CHAIN_KEY_L    PD4   CN11-39\n*CHAIN_KEY_R    PD3   CN11-40\nONOFF_ON       PD6   CN11-43\nONOFF_OFF      PD7   CN11-45\n*STATUS_LED1    PD0   CN11-57\n*STATUS_LED2    PD1   CN11-55\n*STATUS_DUO_A   PC10  CN11-1\n*STATUS_DUO_B   PC11  CN11-2\n*DEBUG_LED      PG14  CN12-61\n*V24_IN_DIV     PC0   CN11-38\n*V24_OUT_DIV    PC3   CN11-37\n*V5_IN_DIV      PC2   CN11-35\n*V5_OUT_DIV     PA6   CN12-13\n*V3V3_DIV       PF11  CN12-62\n*I24            PF14  CN12-50\n*ITREE          PF10  CN12-42\n*I5             PA0   CN11-28"
+	(text "Pinbelegung (Firmware src/main.cpp = massgeblich, * = noch nicht in FW)\n\nQ1_PWM         PE13  CN12-55\nQ2_PWM         PE11  CN12-56\nQ3_PWM         PE14  CN12-51\nQ4_PWM         PE9   CN12-52\nQ5_PWM         PD15  CN12-48\nQ6_PWM         PD14  CN12-46\nQ7_PWM         PD12  CN12-43\nQ8_PWM         PD13  CN12-41\n*Q9_PWM         PA3   CN12-37\n*Q12_PWM        PB10  CN12-25\n*Q10_PWM        PB3   CN12-31\n*Q11_PWM        PB4   CN12-27\nQ1_SEL         PF9   CN11-56\nQ2_SEL         PC12  CN11-3\nQ3_SEL         PF8   CN11-54\nQ4_SEL         PD2   CN11-4\nQ5_SEL         PE5   CN11-50\nQ6_SEL         PE3   CN11-47\nQ7_SEL         PE4   CN11-48\nQ8_SEL         PE2   CN11-46\n*Q9_SEL         PA4   CN11-32\n*Q10_SEL        PA15  CN11-17\n*Q11_SEL        PG0   CN11-59\n*Q12_SEL        PE1   CN11-61\nCROSS_UP       PG12  CN11-65\nCROSS_DOWN     PD9   CN11-69\nCROSS_RIGHT    PE6   CN11-62\nCROSS_LEFT     PG9   CN11-63\nCHAIN_PWM_A    PC6   CN12-4\nCHAIN_PWM_B    PA5   CN12-11\nCHAIN_UP       PG10  CN11-66\nCHAIN_DOWN     PD5   CN11-41\nCHAIN_OC_IN    PB0   CN11-34\nCHAIN_OC_OUT   PF7   CN11-11\n*CHAIN_LED      PF6   CN11-9\n*CHAIN_KEY_L    PD4   CN11-39\n*CHAIN_KEY_R    PD3   CN11-40\nONOFF_ON       PD6   CN11-43\nONOFF_OFF      PD7   CN11-45\n*STATUS_LED1    PD0   CN11-57\n*STATUS_LED2    PD1   CN11-55\n*STATUS_DUO_A   PC10  CN11-1\n*STATUS_DUO_B   PC11  CN11-2\n*DEBUG_LED      PG15  CN11-64\n*V24_IN_DIV     PC0   CN11-38\n*V24_OUT_DIV    PC3   CN11-37\n*V5_IN_DIV      PC2   CN11-35\n*V5_OUT_DIV     PA6   CN12-13\n*V3V3_DIV       PF11  CN12-62\n*I24            PF14  CN12-50\n*ITREE          PF10  CN12-42\n*I5             PA0   CN11-28"
 		(exclude_from_sim no)
 		(at 22.86 250 0)
 		(effects
@@ -5460,7 +5460,7 @@
 		(uuid "7308a603-8934-4f0c-a630-685caf51fbe9")
 	)
 	(no_connect
-		(at 139.7 106.68)
+		(at 139.7 226.06)
 		(uuid "7a922582-2262-4be1-a0ab-9d0d11718442")
 	)
 	(no_connect
@@ -5484,15 +5484,15 @@
 		(uuid "92f08f34-c2d6-47e4-91bf-51a64cf99cd0")
 	)
 	(no_connect
-		(at 139.7 185.42)
+		(at 139.7 114.3)
 		(uuid "9303379b-59aa-49aa-ae50-6fc3312e7734")
 	)
 	(no_connect
-		(at 73.66 149.86)
+		(at 73.66 147.32)
 		(uuid "95e0c8ac-9d15-427e-85a8-62600e534dd9")
 	)
 	(no_connect
-		(at 73.66 200.66)
+		(at 73.66 228.6)
 		(uuid "9b03fbc7-bdad-426a-9fbb-05de5aef3a26")
 	)
 	(no_connect
@@ -5572,7 +5572,7 @@
 		(uuid "ded1dc53-d60d-4d26-9f66-40f1c7c92b8a")
 	)
 	(no_connect
-		(at 73.66 111.76)
+		(at 73.66 223.52)
 		(uuid "df124bbb-85eb-472d-890f-ad8d1cf0efdb")
 	)
 	(no_connect
@@ -5953,7 +5953,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 114.3) (xy 142.24 114.3)
+			(xy 139.7 185.42) (xy 142.24 185.42)
 		)
 		(stroke
 			(width 0)
@@ -6113,7 +6113,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 226.06) (xy 142.24 226.06)
+			(xy 139.7 106.68) (xy 142.24 106.68)
 		)
 		(stroke
 			(width 0)
@@ -6353,7 +6353,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 147.32) (xy 71.12 147.32)
+			(xy 73.66 149.86) (xy 71.12 149.86)
 		)
 		(stroke
 			(width 0)
@@ -7563,7 +7563,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 116.84) (xy 142.24 116.84)
+			(xy 139.7 203.2) (xy 142.24 203.2)
 		)
 		(stroke
 			(width 0)
@@ -7593,7 +7593,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 223.52) (xy 71.12 223.52)
+			(xy 73.66 111.76) (xy 71.12 111.76)
 		)
 		(stroke
 			(width 0)
@@ -7643,7 +7643,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 228.6) (xy 71.12 228.6)
+			(xy 73.66 200.66) (xy 71.12 200.66)
 		)
 		(stroke
 			(width 0)
@@ -8012,7 +8012,7 @@
 		(uuid "25baf623-c8c9-4519-b0b5-3ba5eaab0fda")
 	)
 	(label "Q2_SEL"
-		(at 142.24 114.3 0)
+		(at 142.24 185.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8142,7 +8142,7 @@
 		(uuid "3b517f96-69f5-4b53-b1e0-5642386c7c5e")
 	)
 	(label "DEBUG_LED"
-		(at 71.12 147.32 180)
+		(at 71.12 149.86 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8202,7 +8202,7 @@
 		(uuid "43122148-dea6-4a7d-8685-85571e1b4a54")
 	)
 	(label "Q11_SEL"
-		(at 71.12 223.52 180)
+		(at 71.12 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8242,7 +8242,7 @@
 		(uuid "4c1c4f3b-6a3d-49e3-806b-1ecbb805a847")
 	)
 	(label "Q10_SEL"
-		(at 142.24 226.06 0)
+		(at 142.24 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8792,7 +8792,7 @@
 		(uuid "c98b4760-ebfa-46bf-b07e-62d14040f07a")
 	)
 	(label "Q12_SEL"
-		(at 71.12 228.6 180)
+		(at 71.12 200.66 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9072,7 +9072,7 @@
 		(uuid "f27db8d5-1aaf-4c6f-8e0f-87d8096dc5de")
 	)
 	(label "Q4_SEL"
-		(at 142.24 116.84 0)
+		(at 142.24 203.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18529,7 +18529,7 @@
 		(uuid "b37d8167-c200-46b4-bd06-9247c75abaf5")
 	)
 	(no_connect
-		(at 139.7 203.2)
+		(at 139.7 116.84)
 		(uuid "b5f3074e-6114-4245-8daa-ed75fd380788")
 	)
 	(sheet_instances

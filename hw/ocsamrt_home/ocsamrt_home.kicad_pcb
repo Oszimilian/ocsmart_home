@@ -90,7 +90,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "020d26da-20d5-44b5-b8b0-16e5311aae7f")
-		(at 108.89 151.355001 90)
+		(at 108.15 151.855001 90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V77"
 			(at 1.944878 -0.889 0)
@@ -290,7 +290,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "09cc69dc-1b5f-4270-b22d-bb6606bf5b9f")
-		(at 122.32 151.355001 -90)
+		(at 129.15 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V75"
 			(at 1.944878 -0.889 180)
@@ -596,208 +596,10 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "LED_SMD:LED_0805_2012Metric"
-		(layer "F.Cu")
-		(uuid "11180485-f96b-491d-8e53-f18dbc874543")
-		(at 192.745 150.875001)
-		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
-		(tags "LED")
-		(property "Reference" "V18"
-			(at 0 -1.65 0)
-			(layer "F.SilkS")
-			(uuid "65744b27-49e1-4b4d-b97b-f84e2f263db4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "LED gruen"
-			(at 0 1.65 0)
-			(layer "F.Fab")
-			(uuid "f6d4abd8-11d2-437a-9698-148f7534d4b4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eca2cbbc-c234-4fb0-83c4-a4f95126320e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9d226064-6f48-4550-bd1f-6458c7fa1372")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "50316196-f556-4216-8f0d-9d4fdf7746d8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/d65b0634-46ff-5013-bbf8-27e9ceeff0bd/26e1e927-2769-4cd4-9161-f710304e5917")
-		(sheetname "/Schaltregler 5V/")
-		(sheetfile "schaltregler 5v.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.685 -0.96)
-			(end -1.685 0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "be4ad0e3-329b-4c69-8fc5-824848ef6d58")
-		)
-		(fp_line
-			(start -1.685 0.96)
-			(end 1 0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7500d77d-bba2-4a7b-97fb-436dd60ea694")
-		)
-		(fp_line
-			(start 1 -0.96)
-			(end -1.685 -0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d5493cab-59d5-4bbf-868c-b1c7ec303d5a")
-		)
-		(fp_rect
-			(start -1.68 -0.95)
-			(end 1.68 0.95)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "682bb735-9d1e-4822-8292-93701ff7b08c")
-		)
-		(fp_line
-			(start -1 -0.3)
-			(end -1 0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "176fdf83-a18b-459a-99d8-10ab04c35aec")
-		)
-		(fp_line
-			(start -1 0.6)
-			(end 1 0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "aa7b4a42-49bc-4259-8b0c-209e49584824")
-		)
-		(fp_line
-			(start -0.7 -0.6)
-			(end -1 -0.3)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "98d894eb-19d3-4d4c-9ab2-c14914535610")
-		)
-		(fp_line
-			(start 1 -0.6)
-			(end -0.7 -0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "6daa05d3-0fa9-43bb-8161-a7b37e518c7b")
-		)
-		(fp_line
-			(start 1 0.6)
-			(end 1 -0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "e0bbc926-adb4-4602-afdd-01d08e6425f4")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "b500859f-bed1-4d5d-95e2-13ee9549f7f0")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.9375 0)
-			(size 0.975 1.4)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "GNDA")
-			(uuid "f67fa66d-115c-4a9f-8822-737c191fcf47")
-		)
-		(pad "2" smd roundrect
-			(at 0.9375 0)
-			(size 0.975 1.4)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(V18-A)")
-			(uuid "fbffa78f-bc9c-4227-b700-192fc40a4cdf")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "15e0771a-9917-4420-a2f4-f0720f527c7c")
-		(at 163.18375 151.355001 -90)
+		(at 150.15 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V68"
 			(at 1.944878 -0.889 180)
@@ -997,7 +799,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "1ab7fc10-54c9-4c5b-a471-f7a3f735c3a3")
-		(at 118.32 151.355001 -90)
+		(at 123.9 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V76"
 			(at 1.944878 -0.889 180)
@@ -1197,7 +999,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "1af823fb-e660-4b16-b82b-38c187a0ae0a")
-		(at 138.829999 74.355001 -90)
+		(at 113.4 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V64"
 			(at 1.944878 -0.889 180)
@@ -1397,7 +1199,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "1bd89681-d26c-43e9-b725-f03dd36b9896")
-		(at 185.09 74.355001 -90)
+		(at 197.4 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V79"
 			(at 1.944878 -0.889 180)
@@ -1597,7 +1399,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "1e882a8c-67bb-4803-a0ba-6c049e46d760")
-		(at 171.31 69.355001 90)
+		(at 192.15 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R74"
@@ -1746,7 +1548,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "1f4620cf-2052-459a-a12c-19a056c4e8e6")
-		(at 118.32 146.355001 90)
+		(at 123.9 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R76"
@@ -1895,7 +1697,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "22414e4e-1baf-4dd9-8350-57f4d549973c")
-		(at 167.18375 151.355001 -90)
+		(at 155.4 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V69"
 			(at 1.944878 -0.889 180)
@@ -2095,7 +1897,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "22a35fb5-1369-40fc-8269-ae0e79ad7a49")
-		(at 187.18375 146.355001 90)
+		(at 181.65 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R61"
@@ -2244,7 +2046,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "25ff4c79-5e6d-4450-80ba-2de91c7bdb7a")
-		(at 148.26 146.355001 90)
+		(at 139.65 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R71"
@@ -2390,208 +2192,10 @@
 			)
 		)
 	)
-	(footprint "LED_SMD:LED_0805_2012Metric"
-		(layer "F.Cu")
-		(uuid "29015d7a-e609-48fc-8a4d-f092117ff560")
-		(at 136.704999 93.875001 180)
-		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
-		(tags "LED")
-		(property "Reference" "V21"
-			(at 0 -1.65 180)
-			(layer "F.SilkS")
-			(uuid "ed5c50ef-bed0-4f4e-8081-990b4c47bc73")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "LED gruen"
-			(at 0 1.65 180)
-			(layer "F.Fab")
-			(uuid "0c4cc533-a5ad-4db6-8a2e-b167113fc1da")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1b6ad46e-b1d3-4255-b6d8-f9c2a1a4d64b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3554a4c5-4e2e-4442-97ce-67adf0d23578")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "618297b2-66fc-4a00-bca9-661fa052fa76")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/692df551-4a2e-5fd4-b88d-4946c325de5c/3115aa06-1c2c-40de-aa10-bcfce4a016a1")
-		(sheetname "/Regler 3V3/")
-		(sheetfile "regler 3v3.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1 -0.96)
-			(end -1.685 -0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2bbb5a3f-1f27-4e5a-ac1a-e97d1ed48f12")
-		)
-		(fp_line
-			(start -1.685 0.96)
-			(end 1 0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e52a4e04-5b6b-4cd4-9ff3-388d7a174d68")
-		)
-		(fp_line
-			(start -1.685 -0.96)
-			(end -1.685 0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c9d547ab-0b39-43ed-ab12-011c871eeac6")
-		)
-		(fp_rect
-			(start -1.68 -0.95)
-			(end 1.68 0.95)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "c54910f7-d531-4601-82db-ed713956cdbf")
-		)
-		(fp_line
-			(start 1 0.6)
-			(end 1 -0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "45605963-8a86-4775-ae60-7e90f312f021")
-		)
-		(fp_line
-			(start 1 -0.6)
-			(end -0.7 -0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "d0c01942-b61c-40ed-9bce-4535083a8baa")
-		)
-		(fp_line
-			(start -0.7 -0.6)
-			(end -1 -0.3)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "f12d7181-5567-4ce3-8606-8aeee8247336")
-		)
-		(fp_line
-			(start -1 0.6)
-			(end 1 0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "9dd05587-492a-41ef-af09-a0da11b4dcc9")
-		)
-		(fp_line
-			(start -1 -0.3)
-			(end -1 0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "febc65be-ed6f-457f-8947-8ea2f19fa869")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
-			(layer "F.Fab")
-			(uuid "c84b20f1-001f-469d-b7d9-c25c3de8d57f")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.9375 0 180)
-			(size 0.975 1.4)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "35ed218a-0716-4144-97f4-7e4dd2a9d661")
-		)
-		(pad "2" smd roundrect
-			(at 0.9375 0 180)
-			(size 0.975 1.4)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(V21-A)")
-			(uuid "21b7fc1f-09f9-403c-9213-f0b96124ee5e")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "2f6d4e17-4df7-4a7c-9d59-6c0226f80cad")
-		(at 122.32 146.355001 90)
+		(at 129.15 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R75"
@@ -2740,7 +2344,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "30ed9bcb-f1ce-4782-93f6-b7370c6d5cce")
-		(at 163.31 69.355001 90)
+		(at 134.4 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R72"
@@ -2875,204 +2479,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "LED_SMD:LED_0805_2012Metric"
-		(layer "F.Cu")
-		(uuid "39ad83a8-0ac3-4442-abcb-e4b86f13207b")
-		(at 150.245 156.875001)
-		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
-		(tags "LED")
-		(property "Reference" "V8"
-			(at 0 -1.65 0)
-			(layer "F.SilkS")
-			(uuid "d94be66a-6c8c-4129-ac21-e35b0000f410")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "LED gruen"
-			(at 0 1.65 0)
-			(layer "F.Fab")
-			(uuid "a36c3a46-a130-4bc3-a091-f25f872c74d4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1dbf1f89-4cc8-4abc-b279-ebfe4c3f288f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "26a7a37e-01b8-4a5b-83e3-3bb0a52a6950")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "2fdb432e-ae54-4627-a7f9-7e554d553a53")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/42f97790-1539-5ec7-ac01-e7506107ce24/26e1e927-2769-4cd4-9161-f710304e5917")
-		(sheetname "/Schaltregler 24V/")
-		(sheetfile "schaltregler 24v.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.685 -0.96)
-			(end -1.685 0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4a17f0b0-41c4-40ce-a026-9abb6a7d3097")
-		)
-		(fp_line
-			(start -1.685 0.96)
-			(end 1 0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bfb0326c-5082-4962-8e5e-77e0529f95a3")
-		)
-		(fp_line
-			(start 1 -0.96)
-			(end -1.685 -0.96)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6a58abd1-bc4e-49a4-bcd6-083e1e28bec7")
-		)
-		(fp_rect
-			(start -1.68 -0.95)
-			(end 1.68 0.95)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d8071de8-8eda-41a3-94cb-3154a9b59b4b")
-		)
-		(fp_line
-			(start -1 -0.3)
-			(end -1 0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "70dff8fb-8175-47d6-9c05-87ffe3862b7b")
-		)
-		(fp_line
-			(start -1 0.6)
-			(end 1 0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "26ed3fbb-b26a-49e9-b961-c7823afbfced")
-		)
-		(fp_line
-			(start -0.7 -0.6)
-			(end -1 -0.3)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "b392edc3-9e6d-4233-bf53-0e18ba7c67f5")
-		)
-		(fp_line
-			(start 1 -0.6)
-			(end -0.7 -0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "d14cb5e0-4456-4551-983e-4ff34749c0a8")
-		)
-		(fp_line
-			(start 1 0.6)
-			(end 1 -0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "c81cfcbe-ba59-4e92-b512-033bd7eed345")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "f9f55cf7-d54d-41f9-b79a-ea02d163eae3")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.9375 0)
-			(size 0.975 1.4)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "GNDPWR")
-			(uuid "c3dc45be-b86a-44b0-a06c-c5d52b43d209")
-		)
-		(pad "2" smd roundrect
-			(at 0.9375 0)
-			(size 0.975 1.4)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(V8-A)")
-			(uuid "3b410f03-28f2-4442-8258-0a138568a8ea")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3330,7 +2736,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "3d9cdfdd-52f3-4160-be6b-23a85dd529f3")
-		(at 163.31 74.355001 -90)
+		(at 134.4 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V72"
 			(at 1.944878 -0.889 180)
@@ -3530,7 +2936,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "49faf3d0-0595-4780-9175-4de3601b2cc7")
-		(at 171.31 74.355001 -90)
+		(at 192.15 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V74"
 			(at 1.944878 -0.889 180)
@@ -3730,7 +3136,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "4c6460ea-8066-4d4b-a848-9883cec38ed8")
-		(at 148.26 151.355001 -90)
+		(at 139.65 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V71"
 			(at 1.944878 -0.889 180)
@@ -3930,7 +3336,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "4e6b7d50-ece7-4cf3-8493-9a999b0864b0")
-		(at 171.18375 151.355001 -90)
+		(at 160.65 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V67"
 			(at 1.944878 -0.889 180)
@@ -4130,7 +3536,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "5a20e240-31be-4bb1-b415-dd45b8a8e6d4")
-		(at 183.18375 146.355001 90)
+		(at 176.4 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R63"
@@ -4279,7 +3685,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "5a2c8c3f-c7cd-45a4-a774-705195a986e6")
-		(at 167.31 74.355001 -90)
+		(at 186.9 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V73"
 			(at 1.944878 -0.889 180)
@@ -4479,7 +3885,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "5b593e06-782f-4d42-9f05-2b7774b0e13e")
-		(at 171.18375 146.355001 90)
+		(at 160.65 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R67"
@@ -4628,7 +4034,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "5cf05cb2-4764-4254-ad6f-0e2b4ffad25d")
-		(at 183.18375 151.355001 -90)
+		(at 176.4 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V63"
 			(at 1.944878 -0.889 180)
@@ -4828,7 +4234,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "68f180ab-e6d7-4523-aa3f-71ab0fcda88b")
-		(at 134.829999 74.355001 -90)
+		(at 118.65 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V66"
 			(at 1.944878 -0.889 180)
@@ -5137,7 +4543,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "6ee7c279-568b-4ad9-a0b9-9e5d2a7d362e")
-		(at 185.09 69.355001 90)
+		(at 197.4 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R79"
@@ -5529,7 +4935,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "7150e0fa-dc3e-4a32-8e07-b66d7535e052")
-		(at 163.18375 146.355001 90)
+		(at 150.15 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R68"
@@ -5678,7 +5084,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "716407ea-3b64-4bd9-976b-c751d2f2c7a9")
-		(at 108.89 146.355001 90)
+		(at 108.15 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R77"
@@ -5827,7 +5233,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "7843805f-3ccf-4b3d-9a7b-552a2e3c9ef9")
-		(at 159.18375 146.355001 90)
+		(at 144.9 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R70"
@@ -6219,7 +5625,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "95f67e78-977d-4400-a057-a64ff007472b")
-		(at 179.18375 146.355001 90)
+		(at 171.15 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R62"
@@ -6368,7 +5774,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "a5f3d6ec-45c1-4937-b74f-9c2842abd751")
-		(at 175.18375 151.355001 -90)
+		(at 165.9 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V65"
 			(at 1.944878 -0.889 180)
@@ -6568,7 +5974,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "a70d3f4c-21fa-4100-ad9c-fcac1eb51659")
-		(at 187.18375 151.355001 -90)
+		(at 181.65 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V61"
 			(at 1.944878 -0.889 180)
@@ -7011,7 +6417,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "aaa909f7-68e2-4701-beb4-bb57f408b6cd")
-		(at 179.18375 151.355001 -90)
+		(at 171.15 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V62"
 			(at 1.944878 -0.889 180)
@@ -7697,7 +7103,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "b7f9ca09-cac6-49b7-a47c-9ca1ded91449")
-		(at 175.18375 146.355001 90)
+		(at 165.9 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R65"
@@ -7955,7 +7361,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "c59a55b5-b0c0-4c0c-9ea3-adc45447823f")
-		(at 167.18375 146.355001 90)
+		(at 155.4 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R69"
@@ -8347,7 +7753,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "d29f0a9f-df37-4b0f-8489-ff3fde504414")
-		(at 138.829999 69.355001 90)
+		(at 113.4 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R64"
@@ -8739,7 +8145,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "d7c7aebd-3f7e-4c1a-a7e9-5c83d2832208")
-		(at 167.31 69.355001 90)
+		(at 186.9 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R73"
@@ -8888,7 +8294,7 @@
 	(footprint "psp2025_legacy:TOPLED_KA"
 		(layer "F.Cu")
 		(uuid "db1bf241-c464-4ca7-932b-b0bd9baf96c3")
-		(at 159.18375 151.355001 -90)
+		(at 144.9 151.855001 -90)
 		(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_DISC_SMD:TOPLED)")
 		(property "Reference" "V70"
 			(at 1.944878 -0.889 180)
@@ -9683,7 +9089,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "f7ada145-6d09-465b-ae5a-4a91c7bc2868")
-		(at 134.829999 69.355001 90)
+		(at 118.65 146.855001 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R66"
@@ -12191,7 +11597,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(A1-PC12-Pad3)")
+			(net "/Q2_SEL")
 			(uuid "c6cfe1fc-efc4-443e-bd6b-3f45c62ed62f")
 		)
 		(pad "4" thru_hole circle
@@ -12200,7 +11606,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(A1-PD2-Pad4)")
+			(net "/Q4_SEL")
 			(uuid "0cca2b56-e380-4dd3-b899-982b43b8da5b")
 		)
 		(pad "5" thru_hole circle
@@ -12317,7 +11723,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(A1-PA15-Pad17)")
+			(net "/Q10_SEL")
 			(uuid "ac83c2a1-c0fa-41c1-9ed7-d8f513f62d0b")
 		)
 		(pad "18" thru_hole circle
@@ -12695,7 +12101,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(A1-PG0-Pad59)")
+			(net "/Q11_SEL")
 			(uuid "7e5326ad-c33a-4115-9e59-7a994883bcf8")
 		)
 		(pad "60" thru_hole circle
@@ -12713,7 +12119,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(A1-PE1-Pad61)")
+			(net "/Q12_SEL")
 			(uuid "8603febd-d1a4-4152-bd34-988592adce1e")
 		)
 		(pad "62" thru_hole circle
@@ -12740,7 +12146,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(A1-PG15-Pad64)")
+			(net "/DEBUG_LED")
 			(uuid "2da04657-044f-4463-bf7b-2c339016f411")
 		)
 		(pad "65" thru_hole circle
@@ -13010,7 +12416,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Q4_SEL")
+			(net "unconnected-(A1-PB2-Pad94)")
 			(uuid "5f95619e-74c0-4bd4-95e2-6af70d2a302e")
 		)
 		(pad "95" thru_hole circle
@@ -13028,7 +12434,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Q2_SEL")
+			(net "unconnected-(A1-PB1-Pad96)")
 			(uuid "eb57fa77-205f-4b25-a1d2-b198719e8052")
 		)
 		(pad "97" thru_hole circle
@@ -13217,7 +12623,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Q10_SEL")
+			(net "unconnected-(A1-PD11-Pad117)")
 			(uuid "35aae6ea-f0d1-4e90-918c-42009d00dcc6")
 		)
 		(pad "118" thru_hole circle
@@ -13235,7 +12641,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Q11_SEL")
+			(net "unconnected-(A1-PE10-Pad119)")
 			(uuid "fad774f5-fd28-42e3-8077-8582b66a17c2")
 		)
 		(pad "120" thru_hole circle
@@ -13253,7 +12659,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Q12_SEL")
+			(net "unconnected-(A1-PE12-Pad121)")
 			(uuid "f1c5490f-cb64-439f-92ce-521fb9034f30")
 		)
 		(pad "122" thru_hole circle
@@ -13361,7 +12767,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/DEBUG_LED")
+			(net "unconnected-(A1-PG14-Pad133)")
 			(uuid "72d9c075-843a-42dc-b72c-c6d366f08fc7")
 		)
 		(pad "134" thru_hole circle
@@ -14542,6 +13948,210 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_SMD:LED_0805_2012Metric"
+		(layer "B.Cu")
+		(uuid "11180485-f96b-491d-8e53-f18dbc874543")
+		(at 194 156 90)
+		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
+		(tags "LED")
+		(property "Reference" "V18"
+			(at 0 1.65 90)
+			(layer "B.SilkS")
+			(uuid "65744b27-49e1-4b4d-b97b-f84e2f263db4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "LED gruen"
+			(at 0 -1.65 90)
+			(layer "B.Fab")
+			(uuid "f6d4abd8-11d2-437a-9698-148f7534d4b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "eca2cbbc-c234-4fb0-83c4-a4f95126320e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9d226064-6f48-4550-bd1f-6458c7fa1372")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "50316196-f556-4216-8f0d-9d4fdf7746d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/d65b0634-46ff-5013-bbf8-27e9ceeff0bd/26e1e927-2769-4cd4-9161-f710304e5917")
+		(sheetname "/Schaltregler 5V/")
+		(sheetfile "schaltregler 5v.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.685 -0.96)
+			(end 1 -0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "7500d77d-bba2-4a7b-97fb-436dd60ea694")
+		)
+		(fp_line
+			(start 1 0.96)
+			(end -1.685 0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "d5493cab-59d5-4bbf-868c-b1c7ec303d5a")
+		)
+		(fp_line
+			(start -1.685 0.96)
+			(end -1.685 -0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "be4ad0e3-329b-4c69-8fc5-824848ef6d58")
+		)
+		(fp_rect
+			(start -1.68 0.95)
+			(end 1.68 -0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "682bb735-9d1e-4822-8292-93701ff7b08c")
+		)
+		(fp_line
+			(start 1 -0.6)
+			(end 1 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "e0bbc926-adb4-4602-afdd-01d08e6425f4")
+		)
+		(fp_line
+			(start -1 -0.6)
+			(end 1 -0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "aa7b4a42-49bc-4259-8b0c-209e49584824")
+		)
+		(fp_line
+			(start -1 0.3)
+			(end -1 -0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "176fdf83-a18b-459a-99d8-10ab04c35aec")
+		)
+		(fp_line
+			(start 1 0.6)
+			(end -0.7 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "6daa05d3-0fa9-43bb-8161-a7b37e518c7b")
+		)
+		(fp_line
+			(start -0.7 0.6)
+			(end -1 0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "98d894eb-19d3-4d4c-9ab2-c14914535610")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "b500859f-bed1-4d5d-95e2-13ee9549f7f0")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.9375 0 90)
+			(size 0.975 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GNDA")
+			(uuid "f67fa66d-115c-4a9f-8822-737c191fcf47")
+		)
+		(pad "2" smd roundrect
+			(at 0.9375 0 90)
+			(size 0.975 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(V18-A)")
+			(uuid "fbffa78f-bc9c-4227-b700-192fc40a4cdf")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18461,6 +18071,210 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "LED_SMD:LED_0805_2012Metric"
+		(layer "B.Cu")
+		(uuid "29015d7a-e609-48fc-8a4d-f092117ff560")
+		(at 129 93.875001)
+		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
+		(tags "LED")
+		(property "Reference" "V21"
+			(at 0 1.65 0)
+			(layer "B.SilkS")
+			(uuid "ed5c50ef-bed0-4f4e-8081-990b4c47bc73")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "LED gruen"
+			(at 0 -1.65 0)
+			(layer "B.Fab")
+			(uuid "0c4cc533-a5ad-4db6-8a2e-b167113fc1da")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1b6ad46e-b1d3-4255-b6d8-f9c2a1a4d64b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3554a4c5-4e2e-4442-97ce-67adf0d23578")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "618297b2-66fc-4a00-bca9-661fa052fa76")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/692df551-4a2e-5fd4-b88d-4946c325de5c/3115aa06-1c2c-40de-aa10-bcfce4a016a1")
+		(sheetname "/Regler 3V3/")
+		(sheetfile "regler 3v3.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.685 -0.96)
+			(end 1 -0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "e52a4e04-5b6b-4cd4-9ff3-388d7a174d68")
+		)
+		(fp_line
+			(start -1.685 0.96)
+			(end -1.685 -0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "c9d547ab-0b39-43ed-ab12-011c871eeac6")
+		)
+		(fp_line
+			(start 1 0.96)
+			(end -1.685 0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "2bbb5a3f-1f27-4e5a-ac1a-e97d1ed48f12")
+		)
+		(fp_rect
+			(start -1.68 0.95)
+			(end 1.68 -0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "c54910f7-d531-4601-82db-ed713956cdbf")
+		)
+		(fp_line
+			(start -1 -0.6)
+			(end 1 -0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "9dd05587-492a-41ef-af09-a0da11b4dcc9")
+		)
+		(fp_line
+			(start -1 0.3)
+			(end -1 -0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "febc65be-ed6f-457f-8947-8ea2f19fa869")
+		)
+		(fp_line
+			(start -0.7 0.6)
+			(end -1 0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "f12d7181-5567-4ce3-8606-8aeee8247336")
+		)
+		(fp_line
+			(start 1 -0.6)
+			(end 1 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "45605963-8a86-4775-ae60-7e90f312f021")
+		)
+		(fp_line
+			(start 1 0.6)
+			(end -0.7 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "d0c01942-b61c-40ed-9bce-4535083a8baa")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(uuid "c84b20f1-001f-469d-b7d9-c25c3de8d57f")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.9375 0)
+			(size 0.975 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "35ed218a-0716-4144-97f4-7e4dd2a9d661")
+		)
+		(pad "2" smd roundrect
+			(at 0.9375 0)
+			(size 0.975 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(V21-A)")
+			(uuid "21b7fc1f-09f9-403c-9213-f0b96124ee5e")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Diode_SMD:D_SMB"
 		(layer "B.Cu")
 		(uuid "294a8459-3c9d-43f2-8e96-18aea7300f57")
@@ -20222,6 +20036,210 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "LED_SMD:LED_0805_2012Metric"
+		(layer "B.Cu")
+		(uuid "39ad83a8-0ac3-4442-abcb-e4b86f13207b")
+		(at 151.5 160 90)
+		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
+		(tags "LED")
+		(property "Reference" "V8"
+			(at 0 1.65 90)
+			(layer "B.SilkS")
+			(uuid "d94be66a-6c8c-4129-ac21-e35b0000f410")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "LED gruen"
+			(at 0 -1.65 90)
+			(layer "B.Fab")
+			(uuid "a36c3a46-a130-4bc3-a091-f25f872c74d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1dbf1f89-4cc8-4abc-b279-ebfe4c3f288f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "26a7a37e-01b8-4a5b-83e3-3bb0a52a6950")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "2fdb432e-ae54-4627-a7f9-7e554d553a53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/42f97790-1539-5ec7-ac01-e7506107ce24/26e1e927-2769-4cd4-9161-f710304e5917")
+		(sheetname "/Schaltregler 24V/")
+		(sheetfile "schaltregler 24v.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.685 -0.96)
+			(end 1 -0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "bfb0326c-5082-4962-8e5e-77e0529f95a3")
+		)
+		(fp_line
+			(start 1 0.96)
+			(end -1.685 0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "6a58abd1-bc4e-49a4-bcd6-083e1e28bec7")
+		)
+		(fp_line
+			(start -1.685 0.96)
+			(end -1.685 -0.96)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "4a17f0b0-41c4-40ce-a026-9abb6a7d3097")
+		)
+		(fp_rect
+			(start -1.68 0.95)
+			(end 1.68 -0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "d8071de8-8eda-41a3-94cb-3154a9b59b4b")
+		)
+		(fp_line
+			(start 1 -0.6)
+			(end 1 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "c81cfcbe-ba59-4e92-b512-033bd7eed345")
+		)
+		(fp_line
+			(start -1 -0.6)
+			(end 1 -0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "26ed3fbb-b26a-49e9-b961-c7823afbfced")
+		)
+		(fp_line
+			(start -1 0.3)
+			(end -1 -0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "70dff8fb-8175-47d6-9c05-87ffe3862b7b")
+		)
+		(fp_line
+			(start 1 0.6)
+			(end -0.7 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "d14cb5e0-4456-4551-983e-4ff34749c0a8")
+		)
+		(fp_line
+			(start -0.7 0.6)
+			(end -1 0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "b392edc3-9e6d-4233-bf53-0e18ba7c67f5")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "f9f55cf7-d54d-41f9-b79a-ea02d163eae3")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.9375 0 90)
+			(size 0.975 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GNDPWR")
+			(uuid "c3dc45be-b86a-44b0-a06c-c5d52b43d209")
+		)
+		(pad "2" smd roundrect
+			(at 0.9375 0 90)
+			(size 0.975 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(V8-A)")
+			(uuid "3b410f03-28f2-4442-8258-0a138568a8ea")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
