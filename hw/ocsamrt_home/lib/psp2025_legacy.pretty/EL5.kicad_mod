@@ -1,0 +1,182 @@
+(footprint "EL5"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_generic:EL5)")
+	(property "Reference" "REF**"
+		(at -1.905 3.849878 180)
+		(unlocked yes)
+		(layer "User.8")
+		(uuid "f5f42097-f1c1-4dc8-9ece-d5b3032d0ff1")
+		(effects
+			(font
+				(size 0.7112 0.7112)
+				(thickness 0.1778)
+			)
+			(justify left bottom mirror)
+		)
+	)
+	(property "Value" "EL5"
+		(at -0.508 -3.643122 180)
+		(unlocked yes)
+		(layer "User.9")
+		(uuid "6f1affe7-4a15-4ab4-9175-6c09d6c0998c")
+		(effects
+			(font
+				(size 0.7112 0.7112)
+				(thickness 0.1778)
+			)
+			(justify left bottom mirror)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "67e45e63-1da2-455e-bd1f-f1710542e8fd")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "df07cbf2-ed61-4cb8-9479-ed758313846c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify mirror)
+		)
+	)
+	(sheetname "PSP2025_Sh1_V0-2")
+	(sheetfile "PSP2025_Sh1_V0-2.kicad_sch")
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.675 0)
+		(end -3.3 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8d4fd5e6-eb93-4ea4-820f-caeec02e9a0c")
+	)
+	(fp_line
+		(start -2.525 -1.575)
+		(end -2.525 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "49fcf230-12e8-414e-9559-f64dab95eb7b")
+	)
+	(fp_line
+		(start -2.525 -1.575)
+		(end -1.575 -1.575)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "556d55a7-3cad-406b-9998-4907bbcede02")
+	)
+	(fp_line
+		(start -2.525 1.6)
+		(end -1.575 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3edd96ad-cf93-41f2-bc6d-4a5e16281271")
+	)
+	(fp_line
+		(start -1.575 -1.575)
+		(end -1.575 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "de6a170e-c666-4ed1-9a89-2055fef0c20d")
+	)
+	(fp_line
+		(start -1.575 -0.025)
+		(end -0.375 -0.025)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fd763ba5-ee9e-4c28-a258-92eca5867ed0")
+	)
+	(fp_line
+		(start -1.185 -2.45)
+		(end 1.355 -2.45)
+		(stroke
+			(width 0.3048)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5f3efd55-61a9-4743-81c3-5007387f82ea")
+	)
+	(fp_line
+		(start 0.085 -3.72)
+		(end 0.085 -1.18)
+		(stroke
+			(width 0.3048)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c04519d1-124d-4177-9dee-3e5f8e09d3ad")
+	)
+	(fp_rect
+		(start -2.975 1.6)
+		(end -3.42499 -1.625)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "ddf7976b-361e-4898-9ae9-0ca3a5269647")
+	)
+	(fp_circle
+		(center -2.54 0)
+		(end -2.54 5.08)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "3daa5df0-9f0a-40d2-afd0-4eb55519470f")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 90)
+		(uuid "5e97c0a1-8e16-4dbf-a53a-d602c96f0268")
+	)
+	(pad "2" thru_hole circle
+		(at -5.08 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 90)
+		(uuid "f5e44f6f-fdc5-4dfd-93de-0802c41a7876")
+	)
+	(embedded_fonts no)
+)

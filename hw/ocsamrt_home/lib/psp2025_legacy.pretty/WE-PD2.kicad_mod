@@ -1,0 +1,170 @@
+(footprint "WE-PD2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Aus altem Altium-Design PSP2025 V1-0 uebernommen (AM_Drosseln:WE-PD2)")
+	(property "Reference" "REF**"
+		(at 0.762 2.325878 180)
+		(unlocked yes)
+		(layer "User.8")
+		(uuid "977555a3-2855-440e-8ee7-5bc963e79857")
+		(effects
+			(font
+				(size 0.7112 0.7112)
+				(thickness 0.1778)
+			)
+			(justify left bottom mirror)
+		)
+	)
+	(property "Value" "WE-PD2"
+		(at 3.9116 -5.344922 180)
+		(unlocked yes)
+		(layer "User.9")
+		(uuid "fec48947-a8fc-4a81-a971-bcb25f28ca52")
+		(effects
+			(font
+				(size 0.7112 0.7112)
+				(thickness 0.1778)
+			)
+			(justify left bottom mirror)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "98955b54-f21d-4b14-8fcc-4249dfaa5211")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "ebf8e1c7-642e-4a34-b325-0e903cddd7dd")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify mirror)
+		)
+	)
+	(sheetname "PSP2025_Sh1_V0-2")
+	(sheetfile "PSP2025_Sh1_V0-2.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.98455 -3.47297)
+		(end -0.02703 -3.47297)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1d6ad75d-fa18-41a9-9f69-1533c713e8e4")
+	)
+	(fp_line
+		(start -1.98455 3.47297)
+		(end -0.02703 3.47297)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2059ab30-695c-4e19-b3e6-841315ceb348")
+	)
+	(fp_line
+		(start 0 3.5)
+		(end 0.02703 3.47297)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1ade316d-9338-453f-9859-f737c2e837db")
+	)
+	(fp_line
+		(start 0.02703 -3.47297)
+		(end 1.98456 -3.47297)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3da72cec-ddf3-44b7-8e96-2313b20d0540")
+	)
+	(fp_line
+		(start 0.02703 3.47297)
+		(end 1.98456 3.47297)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f067750c-89b6-45a0-911c-3306d0fec7e3")
+	)
+	(fp_arc
+		(start -4 0)
+		(mid -3.459643 -2.007704)
+		(end -1.984563 -3.472968)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fe7f6bc6-ee25-4079-ae77-e01a0b2eb235")
+	)
+	(fp_arc
+		(start -1.984563 3.472968)
+		(mid -3.459643 2.007704)
+		(end -4 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a5defd7b-2f6a-4f56-bf14-ee152d77b663")
+	)
+	(fp_arc
+		(start 1.984563 -3.472968)
+		(mid 3.459643 -2.007704)
+		(end 4 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "256fd673-2e8d-4f59-bcd4-229aa336926d")
+	)
+	(fp_arc
+		(start 4 0)
+		(mid 3.459642 2.007703)
+		(end 1.984563 3.472968)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0b685f2c-e657-4f1a-ade4-049a5c2fc958")
+	)
+	(pad "1" smd roundrect
+		(at -2.5 0)
+		(size 3 7.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "913e5b41-76fd-4d10-91ae-784c2cc4a04d")
+	)
+	(pad "2" smd roundrect
+		(at 2.5 0)
+		(size 3 7.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "e7ede1b9-ffc4-4c32-a66c-a9df66490a64")
+	)
+	(embedded_fonts no)
+)

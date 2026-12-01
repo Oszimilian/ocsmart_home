@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "ocsmart") (type "KiCad") (uri "${KIPRJMOD}/lib/ocsmart.pretty") (options "") (descr "Projektbibliothek ocsmart_home"))
+	(lib (name "psp2025_legacy") (type "KiCad") (uri "${KIPRJMOD}/lib/psp2025_legacy.pretty") (options "") (descr "Footprints aus altem Altium-Design PSP2025"))
+)
