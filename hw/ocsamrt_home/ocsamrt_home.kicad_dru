@@ -1,0 +1,24 @@
+(version 1)
+# JLCPCB standard 2-layer, 1.6 mm, 1 oz copper, HASL/ENIG
+# https://jlcpcb.com/capabilities/pcb-capabilities
+(rule "JLC track width min"
+  (constraint track_width (min 0.15mm)))
+(rule "JLC clearance min"
+  (constraint clearance (min 0.15mm)))
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.5mm)))
+(rule "JLC copper to board edge"
+  (constraint edge_clearance (min 0.3mm)))
+(rule "JLC annular ring"
+  (constraint annular_width (min 0.13mm)))
+(rule "JLC via drill / diameter"
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm))
+  (condition "A.Type == 'Via'"))
+(rule "JLC silkscreen text"
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm))
+  (condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'"))
+(rule "JLC silkscreen to pad"
+  (constraint silk_clearance (min 0.15mm))
+  (condition "A.Type == 'Pad' || B.Type == 'Pad'"))
