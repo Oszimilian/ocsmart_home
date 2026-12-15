@@ -11,6 +11,195 @@
 		(comment 2 "Pinbelegung = Firmware src/main.cpp")
 	)
 	(lib_symbols
+		(symbol "Jumper:SolderJumper_2_Bridged"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Bridged"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Bridged*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_0_1"
+				(rectangle
+					(start -0.508 0.508)
+					(end 0.508 -0.508)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 1.016) (xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016) (xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Screw_Terminal_01x02"
 			(pin_names
 				(offset 1.016)
@@ -5244,7 +5433,7 @@
 		)
 		(uuid "2c42e124-cf5d-4974-ac20-946c32e1a269")
 	)
-	(text "Pinbelegung (Firmware src/main.cpp = massgeblich, * = noch nicht in FW)\n\nQ1_PWM         PE13  CN12-55\nQ2_PWM         PE11  CN12-56\nQ3_PWM         PE14  CN12-51\nQ4_PWM         PE9   CN12-52\nQ5_PWM         PD15  CN12-48\nQ6_PWM         PD14  CN12-46\nQ7_PWM         PD12  CN12-43\nQ8_PWM         PD13  CN12-41\n*Q9_PWM         PA3   CN12-37\n*Q12_PWM        PB10  CN12-25\n*Q10_PWM        PB3   CN12-31\n*Q11_PWM        PB4   CN12-27\nQ1_SEL         PF9   CN11-56\nQ2_SEL         PC12  CN11-3\nQ3_SEL         PF8   CN11-54\nQ4_SEL         PD2   CN11-4\nQ5_SEL         PE5   CN11-50\nQ6_SEL         PE3   CN11-47\nQ7_SEL         PE4   CN11-48\nQ8_SEL         PE2   CN11-46\n*Q9_SEL         PA4   CN11-32\n*Q10_SEL        PA15  CN11-17\n*Q11_SEL        PG0   CN11-59\n*Q12_SEL        PE1   CN11-61\nCROSS_UP       PG12  CN11-65\nCROSS_DOWN     PD9   CN11-69\nCROSS_RIGHT    PE6   CN11-62\nCROSS_LEFT     PG9   CN11-63\nCHAIN_PWM_A    PC6   CN12-4\nCHAIN_PWM_B    PA5   CN12-11\nCHAIN_UP       PG10  CN11-66\nCHAIN_DOWN     PD5   CN11-41\nCHAIN_OC_IN    PB0   CN11-34\nCHAIN_OC_OUT   PF7   CN11-11\n*CHAIN_LED      PF6   CN11-9\n*CHAIN_KEY_L    PD4   CN11-39\n*CHAIN_KEY_R    PD3   CN11-40\nONOFF_ON       PD6   CN11-43\nONOFF_OFF      PD7   CN11-45\n*STATUS_LED1    PD0   CN11-57\n*STATUS_LED2    PD1   CN11-55\n*STATUS_DUO_A   PC10  CN11-1\n*STATUS_DUO_B   PC11  CN11-2\n*DEBUG_LED      PG15  CN11-64\n*V24_IN_DIV     PC0   CN11-38\n*V5_IN_DIV      PC2   CN11-35\n*V3V3_DIV       PF11  CN12-62\n*ITREE          PF10  CN12-42"
+	(text "Pinbelegung (Firmware src/main.cpp = massgeblich, * = noch nicht in FW)\n\nQ1_PWM         PE13  CN12-55\nQ2_PWM         PE11  CN12-56\nQ3_PWM         PE14  CN12-51\nQ4_PWM         PE9   CN12-52\nQ5_PWM         PD15  CN12-48\nQ6_PWM         PD14  CN12-46\nQ7_PWM         PD12  CN12-43\nQ8_PWM         PD13  CN12-41\n*Q9_PWM         PA3   CN12-37\n*Q12_PWM        PB10  CN12-25\n*Q10_PWM        PB3   CN12-31\n*Q11_PWM        PC8   CN12-2 \nQ1_SEL         PF9   CN11-56\nQ2_SEL         PC12  CN11-3\nQ3_SEL         PF8   CN11-54\nQ4_SEL         PD2   CN11-4\nQ5_SEL         PE5   CN11-50\nQ6_SEL         PE3   CN11-47\nQ7_SEL         PE4   CN11-48\nQ8_SEL         PE2   CN11-46\n*Q9_SEL         PA4   CN11-32\n*Q10_SEL        PA15  CN11-17\n*Q11_SEL        PG0   CN11-59\n*Q12_SEL        PF2   CN11-52\nCROSS_UP       PG12  CN11-65\nCROSS_DOWN     PG1   CN11-58\nCROSS_RIGHT    PE6   CN11-62\nCROSS_LEFT     PG9   CN11-63\nCHAIN_PWM_A    PC6   CN12-4\nCHAIN_PWM_B    PA5   CN12-11\nCHAIN_UP       PG10  CN11-66\nCHAIN_DOWN     PD5   CN11-41\nCHAIN_OC_IN    PB0   CN11-34\nCHAIN_OC_OUT   PF7   CN11-11\n*CHAIN_LED      PF6   CN11-9\n*CHAIN_KEY_L    PD4   CN11-39\n*CHAIN_KEY_R    PD3   CN11-40\nONOFF_ON       PD6   CN11-43\nONOFF_OFF      PD7   CN11-45\n*STATUS_LED1    PD0   CN11-57\n*STATUS_LED2    PD1   CN11-55\n*STATUS_DUO_A   PC10  CN11-1\n*STATUS_DUO_B   PC11  CN11-2\n*DEBUG_LED      PG15  CN11-64\n*V24_IN_DIV     PC0   CN11-38\n*V5_IN_DIV      PC2   CN11-35\n*V3V3_DIV       PF11  CN12-62\n*ITREE          PF10  CN12-42"
 		(exclude_from_sim no)
 		(at 22.86 250 0)
 		(effects
@@ -5388,10 +5577,6 @@
 		(uuid "332a6937-d84f-4001-979c-6b0951d4975f")
 	)
 	(no_connect
-		(at 139.7 175.26)
-		(uuid "3671405f-a307-46d0-a784-ebd1ab9f8ef7")
-	)
-	(no_connect
 		(at 139.7 157.48)
 		(uuid "3982f3ae-a9b6-4d5d-a43d-2311840eedfa")
 	)
@@ -5520,10 +5705,6 @@
 		(uuid "afdb0f0f-c8c2-4fef-8ef5-b09610bb39e4")
 	)
 	(no_connect
-		(at 73.66 114.3)
-		(uuid "b73fc52a-47c1-4606-b964-2e2294a2a57b")
-	)
-	(no_connect
 		(at 139.7 149.86)
 		(uuid "bbd34223-0378-4974-9877-85e991b5743f")
 	)
@@ -5598,10 +5779,6 @@
 	(no_connect
 		(at 73.66 236.22)
 		(uuid "ec16bbc4-3364-4632-9158-efc0a6e7ffab")
-	)
-	(no_connect
-		(at 73.66 160.02)
-		(uuid "eccc83fd-10a5-4699-878f-9af427e8c5db")
 	)
 	(no_connect
 		(at 139.7 134.62)
@@ -6160,16 +6337,6 @@
 			(type default)
 		)
 		(uuid "344a0e2b-1b81-4c2e-8e2c-8f3d568992b1")
-	)
-	(wire
-		(pts
-			(xy 139.7 220.98) (xy 142.24 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "354ad6fc-3a96-4cea-b442-f1cd04774acf")
 	)
 	(wire
 		(pts
@@ -7133,16 +7300,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 121.92) (xy 142.24 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bb18e5cd-6b23-451b-b5c3-ca66ce164e74")
-	)
-	(wire
-		(pts
 			(xy 426.72 205.74) (xy 434.34 205.74)
 		)
 		(stroke
@@ -7460,16 +7617,6 @@
 			(type default)
 		)
 		(uuid "e704d03d-2aca-4e14-9a59-2fcc95dae098")
-	)
-	(wire
-		(pts
-			(xy 73.66 200.66) (xy 71.12 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8367756-79eb-47b9-b4fd-e941a709b16a")
 	)
 	(wire
 		(pts
@@ -7950,16 +8097,6 @@
 			(justify right bottom)
 		)
 		(uuid "42229cf1-2c5d-4422-a2c8-f28deacd91ee")
-	)
-	(label "CROSS_DOWN"
-		(at 142.24 220.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "43122148-dea6-4a7d-8685-85571e1b4a54")
 	)
 	(label "Q11_SEL"
 		(at 71.12 111.76 180)
@@ -8521,16 +8658,6 @@
 		)
 		(uuid "c98b4760-ebfa-46bf-b07e-62d14040f07a")
 	)
-	(label "Q12_SEL"
-		(at 71.12 200.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ce7c2109-efdf-4c09-82d1-086373b454a9")
-	)
 	(label "OUT5"
 		(at 562.61 205.74 0)
 		(effects
@@ -8600,16 +8727,6 @@
 			(justify left bottom)
 		)
 		(uuid "d6952a05-cb82-4ab9-8e1f-79b5799f90af")
-	)
-	(label "Q11_PWM"
-		(at 142.24 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d6c30530-4ab7-4260-8deb-6a91a50d402d")
 	)
 	(label "CHAIN_LED"
 		(at 71.12 170.18 180)
@@ -12288,7 +12405,7 @@
 				)
 			)
 		)
-		(property "Value" "NUCLEO-H7 (144)"
+		(property "Value" "NUCLEO-H755ZI-Q"
 			(at 83.82 55.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15194,83 +15311,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 93.98 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f5c3fa6f-8975-4bb7-9ae7-5e25be39bf5b")
-		(property "Reference" "#PWR002"
-			(at 93.98 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 93.98 52.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 93.98 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9554a4f0-de5e-4f7a-9307-d3ac8aaff530")
-		)
-		(instances
-			(project "ocsamrt_home"
-				(path "/62f0a754-cab3-4c71-9cd7-3f9e3af31cdc"
-					(reference "#PWR002")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_02x02_Odd_Even")
 		(at 444.5 91.44 0)
 		(unit 1)
@@ -16246,6 +16286,61 @@
 				(justify left top)
 			)
 		)
+		(property "FF_C" "560pF"
+			(at 469.9 80.2 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "TVS" "SMBJ36A"
+			(at 469.9 82.4 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "R_LEDIN" "3k9"
+			(at 469.9 84.6 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "R_LEDOUT" "4k3"
+			(at 469.9 86.8 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "R_DIVIN" "2k4"
+			(at 469.9 89.0 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "AC2" passive
 			(at 469.9 48.26 180)
 			(uuid "ccbc4efa-99c8-4102-a5f8-bc4a03dd155a")
@@ -17002,6 +17097,61 @@
 				(justify left top)
 			)
 		)
+		(property "FF_C" "10nF"
+			(at 469.9 161.48 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "TVS" "SMBJ12A"
+			(at 469.9 163.68 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "R_LEDIN" "560R"
+			(at 469.9 165.88 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "R_LEDOUT" "610R"
+			(at 469.9 168.08 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "R_DIVIN" "3k"
+			(at 469.9 170.28 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "AC2" passive
 			(at 469.9 129.54 180)
 			(uuid "c58ec0f8-323f-4fcb-a35d-b3eacfcd2294")
@@ -17093,6 +17243,353 @@
 	(no_connect
 		(at 139.7 162.56)
 		(uuid "feac9c10-6b48-4b50-a2c8-75f1fc87e306")
+	)
+		(label "CROSS_DOWN"
+		(at 71.12 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0e1acfcc-7011-4d1e-aaab-b1341d55e3e5")
+	)
+		(wire
+		(pts
+			(xy 73.66 114.3) (xy 71.12 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac7cd4f3-9a90-4c87-badf-4bdc6f8d7b81")
+	)
+	(no_connect
+		(at 139.7 220.98)
+		(uuid "d0cb44b3-f59f-442c-97c9-b0f271ee5419")
+	)
+		(label "Q11_PWM"
+		(at 142.24 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "19324b5c-3837-4042-be11-5bbfa3dda1f7")
+	)
+		(wire
+		(pts
+			(xy 139.7 175.26) (xy 142.24 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48fe0a49-c923-4e2d-98a9-40af9ea7d6b0")
+	)
+	(no_connect
+		(at 139.7 121.92)
+		(uuid "efdac727-0243-4eef-9885-f7332f3e8718")
+	)
+		(label "Q12_SEL"
+		(at 71.12 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a7a86b50-7290-481c-8d7d-ffa31210c069")
+	)
+		(wire
+		(pts
+			(xy 73.66 160.02) (xy 71.12 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef55c4c3-5223-4b3d-bfd0-968cb29e6232")
+	)
+	(no_connect
+		(at 73.66 200.66)
+		(uuid "c5710265-0b2b-4c59-9a33-29c1fc8f39b1")
+	)
+		(symbol
+		(lib_id "power:+3V3")
+		(at 50.8 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f5c3fa6f-8975-4bb7-9ae7-5e25be39bf5b")
+		(property "Reference" "#PWR002"
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 50.8 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9554a4f0-de5e-4f7a-9307-d3ac8aaff530")
+		)
+		(instances
+			(project "ocsamrt_home"
+				(path "/62f0a754-cab3-4c71-9cd7-3f9e3af31cdc"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
+		)
+	)
+		(symbol
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 45.72 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f30f42b1-739b-472d-8c17-af0c6ece6078")
+		(property "Reference" "JP1"
+			(at 48.26 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3V3 zum Nucleo"
+			(at 48.26 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+			(at 45.72 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fdf2f66d-0cd8-42ba-a3df-ee3908f2dfd0")
+		)
+		(pin "2"
+			(uuid "51fe84ec-5ecd-4450-80e2-40dcab35dfb1")
+		)
+		(instances
+			(project "ocsamrt_home"
+				(path "/62f0a754-cab3-4c71-9cd7-3f9e3af31cdc"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3V3_NUCLEO"
+		(at 40.64 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5442fc28-0132-4c04-82da-1962bb2cedce")
+	)
+	(label "3V3_NUCLEO"
+		(at 93.98 55.88 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1827046-0d40-4085-b585-24bf9e225a10")
+	)
+	(text "JP1 oeffnen (Loetbruecke trennen), wenn das Nucleo ueber USB versorgt wird"
+		(exclude_from_sim no)
+		(at 33.02 22.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d516dc25-cac7-4f48-bbeb-78d66bdb83e8")
+	)
+	(text "ACHTUNG P1: nur setzen, wenn die gemeinsame Speisung fuer den 5-V-Eingang geeignet ist\n(V15 = SMBJ12A und R11 = 560R vertragen KEINE 24 V~). Eingang X1: 24 V~"
+		(exclude_from_sim no)
+		(at 419.1 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9246531c-20b6-41f7-897d-4c22f0a60999")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 40.64 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "03b1d904-f9d2-4248-8adb-b3623cff4915")
+		(property "Reference" "#FLG0901"
+			(at 40.64 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 40.64 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 30.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 40.64 30.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "efbb1234-f80f-4444-b020-105670505636")
+		)
+		(instances
+			(project "ocsamrt_home"
+				(path "/62f0a754-cab3-4c71-9cd7-3f9e3af31cdc"
+					(reference "#FLG0901")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

@@ -7,6 +7,7 @@ int pwm_rcc_init_from_pinid(pin_t pin_id) {
     switch (pin_id) {
         case PIN('A', 3):
         case PIN('B', 3):
+        case PIN('B', 10):
         case PIN('A', 5):
             __HAL_RCC_TIM2_CLK_ENABLE();
             break;
@@ -48,6 +49,7 @@ int pwm_get_tim_from_pinid(pin_t pin_id, uint32_t *tim) {
 
         case PIN('A', 3): *tim = (uint32_t)TIM2; break; //CH4
         case PIN('B', 3): *tim = (uint32_t)TIM2; break; //CH2
+        case PIN('B', 10): *tim = (uint32_t)TIM2; break; //CH3
         case PIN('B', 4): *tim = (uint32_t)TIM3; break; //CH1
         case PIN('C', 8): *tim = (uint32_t)TIM3; break; //CH3
         case PIN('C', 9): *tim = (uint32_t)TIM3; break; //CH4
@@ -97,6 +99,7 @@ int pwm_get_channel_from_pinid(pin_t pin_id, uint32_t *channel) {
             *channel = (uint32_t)TIM_CHANNEL_2; 
             break;
         
+        case PIN('B', 10):
         case PIN('C', 8):
         case PIN('D', 14):
         case PIN('E', 13):

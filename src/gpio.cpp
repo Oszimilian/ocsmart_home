@@ -60,6 +60,7 @@ int pwm_get_af_from_pinid(pin_t pin_id, uint32_t* af) {
         //case PIN('A', 2): Geht nicht weil Ethernet
         case PIN('A', 3): *af = GPIO_AF1_TIM2; break; //CH4
         case PIN('B', 3): *af = GPIO_AF1_TIM2; break; //CH2
+        case PIN('B', 10): *af = GPIO_AF1_TIM2; break; //CH3
         case PIN('B', 4): *af = GPIO_AF2_TIM3; break; //CH1
         case PIN('C', 8): *af = GPIO_AF2_TIM3; break; //CH3
         case PIN('C', 9): *af = GPIO_AF2_TIM3; break; //CH4

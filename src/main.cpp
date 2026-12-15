@@ -63,9 +63,9 @@ MyMqtt mymqtt;
 
 Output outputs[] = {
 	Output(PIN('E', 13), PIN('F', 9), &mymqtt, "Q1"),
-	Output(PIN('E', 11), PIN('B', 1), &mymqtt, "Q2"),
+	Output(PIN('E', 11), PIN('C', 12), &mymqtt, "Q2"),
 	Output(PIN('E', 14), PIN('F', 8), &mymqtt, "Q3"),
-	Output(PIN('E', 9), PIN('B', 2), &mymqtt, "Q4"),
+	Output(PIN('E', 9), PIN('D', 2), &mymqtt, "Q4"),
 	Output(PIN('D', 15), PIN('E', 5), &mymqtt, "Q5"),
 	//Output(PIN('D', 14), PIN('E', 3), &mymqtt, "Q6"),
 	//Output(PIN('D', 12), PIN('E', 4), &mymqtt, "Q7"),
@@ -95,7 +95,7 @@ int main(void)
 
 	Cross left_cross(
 		PIN('G', 12),
-		PIN('D', 9),
+		PIN('G', 1),
 		PIN('E', 6),
 		PIN('G', 9),
 		outputs,
@@ -128,13 +128,13 @@ int main(void)
 		PIN('D', 6),  //R - R
 		PIN('D', 7),   //R - L
 		[&outputs, &chain]() {
-			for (int i = 0; i < 10; i++) {
+			for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
 				outputs[i].set(60);
 			}
 			chain.set(30);
 		},
 		[&outputs, &chain]() {
-			for (int i = 0; i < 10; i++) {
+			for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
 				outputs[i].set(0);
 			}
 			chain.set(0);

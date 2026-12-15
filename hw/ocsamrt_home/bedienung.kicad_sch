@@ -2335,7 +2335,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 222.25 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3125,7 +3125,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 222.25 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3435,7 +3435,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3589,7 +3589,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3668,7 +3668,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3747,7 +3747,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 222.25 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4138,7 +4138,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 222.25 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4298,7 +4298,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 222.25 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4845,7 +4845,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4999,7 +4999,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5390,7 +5390,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5619,7 +5619,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 222.25 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5854,7 +5854,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6008,7 +6008,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6168,7 +6168,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 222.25 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6405,7 +6405,7 @@
 				)
 			)
 		)
-		(property "Value" "120R"
+		(property "Value" "68R"
 			(at 140.97 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)

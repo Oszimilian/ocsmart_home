@@ -3046,7 +3046,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "62R"
+		(property "Value" "33R"
 			(at 111.76 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
