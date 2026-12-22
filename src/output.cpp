@@ -4,6 +4,9 @@
 #include "handle.h"
 #include "stdlib.h"
 
+#include <zephyr/logging/log.h>
+LOG_MODULE_REGISTER(output, LOG_LEVEL_INF);
+
 Output::Output(pin_t output, pin_t signal, MyMqtt *mqtt, std::string name) : 
     _output(output), 
     _signal(signal),
@@ -40,7 +43,7 @@ int Output::init(uint8_t max_pwm) {
             if (strcmp(payload, "-1") == 0) {
                 this->_state = OutputState::Random;
                 this->_behave._state = RandomState::CreateRandValue;
-                printf("Start Random Output \n");
+                LOG_INF("%s flickers", _name.c_str());
             } else {
                 for (int i = 0; i < len; i++) {
                     if (payload[i] >= '0' && payload[i] <= '9') {
@@ -50,7 +53,7 @@ int Output::init(uint8_t max_pwm) {
                 }
                 this->_state = OutputState::Idle;
                 _value = msg_value;
-                printf("Value: %d \n", msg_value);
+                LOG_INF("%s = %d", _name.c_str(), msg_value);
             }
 
             return 0;
@@ -79,17 +82,11 @@ int Output::init(uint8_t max_pwm) {
 
 
 
-void Output::inc() {
-    set(_value + 10);
-}
-
-void Output::dec() {
-    set(_value - 10);
-}
-
 int Output::set(uint16_t value) {
     int ret = 0;
     if (value <= _max_pwm && value >= 0) {
+        // A value set by hand ends the flickering
+        _state = OutputState::Idle;
         _value = value;
     } else {
         ret = -1;

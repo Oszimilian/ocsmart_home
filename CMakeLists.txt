@@ -11,10 +11,13 @@ target_sources(app PRIVATE
     src/cross.cpp
     src/debounce.cpp
     src/chain.cpp
-    src/twice.cpp
     src/onoff.cpp
+    src/startup_light.cpp
+    src/tui.cpp
+    src/otl_tui.c
 )
 
+target_include_directories(app PRIVATE lib/otl)
 target_link_directories(app PUBLIC src/)
 
 include(${ZEPHYR_BASE}/samples/net/common/common.cmake)

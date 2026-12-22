@@ -1,15 +1,16 @@
 #include "chain.h"
 #include "pwm.h"
 
-Chain::Chain(Output pwm_a, Output pwm_b, MyMqtt *mymqtt, std::string name, pin_t up, pin_t down, uint8_t max_value, pin_t oc_i, Output oc_o) :
+#include <zephyr/logging/log.h>
+LOG_MODULE_REGISTER(chain, LOG_LEVEL_INF);
+
+Chain::Chain(Output pwm_a, Output pwm_b, MyMqtt *mymqtt, std::string name, uint8_t max_value, pin_t oc_i, Output oc_o) :
     _pwm_a(pwm_a),
     _pwm_b(pwm_b),
     _mqtt(mymqtt),
     _name(name),
     _value(0),
     _polarity(false),
-    _up(up),
-    _down(down),
     _max_value(max_value),
     _oc_i(oc_i),
     _oc_o(oc_o)
@@ -20,17 +21,7 @@ Chain::Chain(Output pwm_a, Output pwm_b, MyMqtt *mymqtt, std::string name, pin_t
 int Chain::update() {
     int ret = 0;
 
-    bool a, b;
     bool oc;
-
-    ret = _debounce.update();
-    HANDLE_EXIT(ret);
-
-    ret = _debounce.get(_up, &a);
-    HANDLE_EXIT(ret);
-
-    ret = _debounce.get(_down, &b);
-    HANDLE_EXIT(ret);
 
     ret = gpio_read(_oc_i, &oc);
     HANDLE_EXIT(ret);
@@ -42,13 +33,6 @@ int Chain::update() {
         _oc_o.set(0);
     }
         */
-
-    if (a && !b) {
-        set(_value + 10);
-    } 
-    else if (!a && b) {
-        set(_value - 10);
-    }
 
     if (_polarity == true) {
         _pwm_a.set(_value);
@@ -93,12 +77,6 @@ int Chain::init(int max_pwm) {
     ret = _oc_o.init(100);
     HANDLE_EXIT(ret);
 
-    ret = gpio_init(_up, INPUT);
-    HANDLE_EXIT(ret);
-
-    ret = gpio_init(_down, INPUT);
-    HANDLE_EXIT(ret);
-
     std::string publisher_name = _name;
     publisher_name += "/state";
     _publisher = _mqtt->add_publisher(publisher_name.c_str());
@@ -119,17 +97,11 @@ int Chain::init(int max_pwm) {
 
         _value = msg_value;
 
-        printf("Value: %d \n", msg_value);
+        LOG_INF("%s = %d", _name.c_str(), msg_value);
 
         return 0;
     });
         
-
-    ret = _debounce.add(_up);
-    HANDLE_EXIT(ret);
-
-    ret = _debounce.add(_down);
-    HANDLE_EXIT(ret);
 
     ret = gpio_init(_oc_i, INPUT);
     HANDLE_EXIT(ret);

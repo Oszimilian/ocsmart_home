@@ -14,9 +14,9 @@
 
 
 #define MQTT_STRING_LEN 128
-#define MQTT_MAX_SUBCRIBER 15
-#define MQTT_MAX_PUBLISHER 15
-#define MQTT_MSG_QUEUE_SIZE 10
+#define MQTT_MAX_SUBCRIBER 20
+#define MQTT_MAX_PUBLISHER 20
+#define MQTT_MSG_QUEUE_SIZE 20
 #define MQTT_PAYLOAD_BUFFER_SIZE 256
 #define MQTT_MAX_TLS_CRED_TAGS 5
 
@@ -38,6 +38,22 @@
 
 class MyMqttBuilder;
 class MyMqtt;
+
+enum class MqttState {
+    Connecting,
+    Connected,
+    Waiting         // not connected, the next try follows
+};
+
+struct MqttStatus {
+    MqttState state = MqttState::Connecting;
+    uint32_t tries = 0;             // connection tries since the last success
+    int last_error = 0;
+    uint32_t received = 0;
+    uint32_t sent = 0;
+    char last_topic[32] = {};
+    char last_payload[32] = {};
+};
 
 class MqttUtf8Container {
     /**
@@ -167,6 +183,10 @@ class MyMqtt {
         int run();
         int runner();
 
+        // Can be called from any thread
+        void get_status(MqttStatus *status);
+        const char *broker() const { return _broker_text; }
+
     private:
         /**
          * Functions for publishing messages
@@ -200,6 +220,8 @@ class MyMqtt {
          *  Variable holds the state of the connection
          */
         bool _connected = false;
+        MqttStatus _status;
+        void set_state(MqttState state);
 
     private:
         /**
@@ -232,6 +254,7 @@ class MyMqtt {
         struct MqttUtf8Container _un;
         struct MqttUtf8Container _host_name;
         char _broker_ip[MQTT_STRING_LEN] = {};
+        char _broker_text[24] = {};
 
     public:
         /**

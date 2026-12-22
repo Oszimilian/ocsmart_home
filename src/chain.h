@@ -6,16 +6,16 @@
 #include "output.h"
 #include "MyMqtt.h"
 #include <string>
-#include "debounce.h"
 
 class Chain {
     public:
-        Chain(Output pwm_a, Output pwm_b, MyMqtt *mymqtt, std::string name, pin_t up, pin_t down, uint8_t max_value, pin_t oc_i, Output oc_o);
+        Chain(Output pwm_a, Output pwm_b, MyMqtt *mymqtt, std::string name, uint8_t max_value, pin_t oc_i, Output oc_o);
 
         int init(int max_pwm);
 
         int update();
         int set(uint8_t value);
+        int get() const { return _value; }
 
     private:
         MyMqtt* _mqtt;
@@ -26,10 +26,6 @@ class Chain {
         Output _pwm_a;
         Output _pwm_b;
         
-
-        pin_t _up;
-        pin_t _down;
-        Debounce _debounce;
 
         pin_t _oc_i;
         Output _oc_o;

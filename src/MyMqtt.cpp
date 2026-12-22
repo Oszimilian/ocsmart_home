@@ -9,6 +9,8 @@ LOG_MODULE_REGISTER(mqtt, LOG_LEVEL_DBG);
 
 K_THREAD_STACK_DEFINE(mymqtt_thread_stack, 8196);
 
+K_MUTEX_DEFINE(mqtt_status_lock);
+
 K_MSGQ_DEFINE(my_mqtt_publish_msg, sizeof(struct mqtt_publish_param), MQTT_MSG_QUEUE_SIZE, 4);
 
 
@@ -26,6 +28,25 @@ MyMqtt::MyMqtt() {
             self->callback(client, evt);
         }
     };
+}
+
+/***
+ * @brief Copies the state of the connection
+ */
+void MyMqtt::get_status(MqttStatus *status) {
+    k_mutex_lock(&mqtt_status_lock, K_FOREVER);
+    *status = _status;
+    k_mutex_unlock(&mqtt_status_lock);
+}
+
+void MyMqtt::set_state(MqttState state) {
+    k_mutex_lock(&mqtt_status_lock, K_FOREVER);
+    _status.state = state;
+    if (state == MqttState::Connected) {
+        _status.tries = 0;
+        _status.last_error = 0;
+    }
+    k_mutex_unlock(&mqtt_status_lock);
 }
 
 /***
@@ -184,8 +205,20 @@ void MyMqtt::callback_msg_reseived(mqtt_client *client, const mqtt_evt *evt) {
         return;
     }
 
-    for (int i = 0; i < MQTT_MAX_SUBCRIBER; i++) {
-        if (strcmp((char*)p->message.topic.topic.utf8, _subscriber_topic_names[i]) == 0) {
+    // Neither the topic nor the payload is terminated in the receive buffer
+    const char *topic = (const char*)p->message.topic.topic.utf8;
+    size_t topic_len = p->message.topic.topic.size;
+    int payload_len = p->message.payload.len;
+
+    k_mutex_lock(&mqtt_status_lock, K_FOREVER);
+    _status.received++;
+    snprintf(_status.last_topic, sizeof(_status.last_topic), "%.*s", (int)topic_len, topic);
+    snprintf(_status.last_payload, sizeof(_status.last_payload), "%.*s", payload_len, (char*)_payload_buffer);
+    k_mutex_unlock(&mqtt_status_lock);
+
+    for (int i = 0; i < _subscriber_insert_pos; i++) {
+        if (strlen(_subscriber_topic_names[i]) == topic_len &&
+            memcmp(topic, _subscriber_topic_names[i], topic_len) == 0) {
             MqttMsg msg(_payload_buffer, p->message.payload.len);
             _subscriber_callbacks[i](msg);
         }
@@ -321,6 +354,12 @@ int MyMqtt::connect() {
         }
 
         rc = mqtt_connect(&_client_ctx);
+
+        k_mutex_lock(&mqtt_status_lock, K_FOREVER);
+        _status.tries++;
+        _status.last_error = rc;
+        k_mutex_unlock(&mqtt_status_lock);
+
         if (rc != 0) {
             LOG_INF("mqtt_connect: %d", rc);
             k_sleep(K_MSEC(500));
@@ -331,6 +370,8 @@ int MyMqtt::connect() {
         // preparing file descriptor
         if (_client_ctx.transport.type == MQTT_TRANSPORT_SECURE) {
             _fds[0].fd = _client_ctx.transport.tls.sock;
+        } else {
+            _fds[0].fd = _client_ctx.transport.tcp.sock;
         }
         _fds[0].events = ZSOCK_POLLIN;
         _nfds = 1;
@@ -406,12 +447,12 @@ void MyMqtt::show() {
  * @returns returns the builderobject its self
  */
 MyMqttBuilder &MyMqttBuilder::set_broker(const char *ip, uint16_t port) {
-    printf("broker init \n");
     struct sockaddr_in *broker4 = (struct sockaddr_in *)&_obj._broker;
     if (strlen(ip) >= MQTT_STRING_LEN) {
         return *this;
     }
     strcpy(_obj._broker_ip, ip);
+    snprintf(_obj._broker_text, sizeof(_obj._broker_text), "%s:%u", ip, port);
     broker4->sin_family = AF_INET;
     broker4->sin_port = htons(port);
     inet_pton(AF_INET, _obj._broker_ip, &broker4->sin_addr);
@@ -527,8 +568,6 @@ MyMqttBuilder &MyMqttBuilder::set_connection_tries(uint8_t tries) {
  * @returns returns the builderobject its self
  */
 MyMqtt MyMqttBuilder::build() {
-    printf("Build \n");
-
     _obj._client_ctx.rx_buf = _obj._rx_buffer;
     _obj._client_ctx.rx_buf_size = sizeof(_obj._rx_buffer);
 
@@ -614,6 +653,11 @@ int MyMqtt::handle_publish() {
         }
 
         rc = mqtt_publish(&_client_ctx, &param);
+        if (rc == 0) {
+            k_mutex_lock(&mqtt_status_lock, K_FOREVER);
+            _status.sent++;
+            k_mutex_unlock(&mqtt_status_lock);
+        }
     }
     return rc;
 }
@@ -625,15 +669,23 @@ int MyMqtt::runner() {
     int rc = 0;
     while(1) {
         
+        set_state(MqttState::Connecting);
         rc = connect();
-        HANDLE_EXIT(rc);
+        if (rc != 0) {
+            // The broker may be started later, so never give up
+            set_state(MqttState::Waiting);
+            LOG_WRN("Broker not reachable, next try in 5 s");
+            k_sleep(K_MSEC(5000));
+            continue;
+        }
+        set_state(MqttState::Connected);
 
         rc = add_subscribers();
-        HANDLE_EXIT(rc);
+        if (rc != 0) {
+            LOG_ERR("Failed to subscribe: %d", rc);
+        }
 
-        printf("Connect State: %d \n", _connected);
-
-        for (int i = 0; i < 5000; i++) {
+        for (int i = 0; rc == 0 && i < 5000; i++) {
             if (_connected == false) {
                 rc = -1;
                 break;
@@ -663,6 +715,7 @@ int MyMqtt::runner() {
         }
 
         _connected = false;
+        set_state(MqttState::Waiting);
         rc = mqtt_disconnect(&_client_ctx, NULL);
         LOG_INF("Client disconnected!");
 
@@ -683,6 +736,7 @@ MqttMsg::MqttMsg(uint64_t data) {
 MqttMsg::MqttMsg(uint8_t *data, int size) {
     if (size < MQTT_PAYLOAD_BUFFER_SIZE) {
         memcpy(payload, data, size);
+        payload[size] = '\0';
         len = size;
     }
 }

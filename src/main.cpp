@@ -25,6 +25,7 @@ LOG_MODULE_REGISTER(ocsmart, LOG_LEVEL_DBG);
 #include "cross.h"
 #include "chain.h"
 #include "onoff.h"
+#include "tui.h"
 
 
 
@@ -61,16 +62,34 @@ MyMqtt mymqtt;
 		//PIN('G', 11),    //L - U
 		//PIN('G', 13),		//L - D
 
+// The LEDs follow the order of the outputs from left to right, not the labels
+// in the schematic. V74 is left out, its pin PF2 does not exist on the STM32H755ZI.
 Output outputs[] = {
-	Output(PIN('E', 13), PIN('F', 9), &mymqtt, "Q1"),
-	Output(PIN('E', 11), PIN('C', 12), &mymqtt, "Q2"),
-	Output(PIN('E', 14), PIN('F', 8), &mymqtt, "Q3"),
-	Output(PIN('E', 9), PIN('D', 2), &mymqtt, "Q4"),
-	Output(PIN('D', 15), PIN('E', 5), &mymqtt, "Q5"),
-	//Output(PIN('D', 14), PIN('E', 3), &mymqtt, "Q6"),
-	//Output(PIN('D', 12), PIN('E', 4), &mymqtt, "Q7"),
-	//Output(PIN('D', 13), PIN('E', 2), &mymqtt, "Q8")
+	Output(PIN('E', 13), PIN('C', 12), &mymqtt, "Q1"),   // V64
+	Output(PIN('E', 11), PIN('D', 2), &mymqtt, "Q2"),    // V66
+	Output(PIN('E', 14), PIN('F', 6), &mymqtt, "Q3"),    // V76
+	Output(PIN('E', 9), PIN('F', 7), &mymqtt, "Q4"),     // V75
+	Output(PIN('D', 15), PIN('A', 15), &mymqtt, "Q5"),   // V72
+	Output(PIN('D', 14), PIN('A', 4), &mymqtt, "Q6"),    // V71
+	Output(PIN('D', 12), PIN('E', 2), &mymqtt, "Q7"),    // V70
+	Output(PIN('D', 13), PIN('E', 3), &mymqtt, "Q8"),    // V68
+	Output(PIN('A', 3), PIN('E', 4), &mymqtt, "Q9"),     // V69
+	Output(PIN('B', 3), PIN('E', 5), &mymqtt, "Q10"),    // V67
+	Output(PIN('C', 8), PIN('F', 8), &mymqtt, "Q11"),    // V65
+	Output(PIN('B', 10), PIN('D', 1), &mymqtt, "Q12"),   // V62
 };
+
+#define OUTPUT_MAX_PWM 80
+#define CHAIN_MAX_PWM 100
+
+static Channel output_channel(pin_t led, const char *name, const char *led_name, int number) {
+	Output *output = &outputs[number - 1];
+	return {
+		led, name, led_name, OUTPUT_MAX_PWM,
+		[output](int value) { output->set(value); },
+		[output]() { return output->get(); }
+	};
+}
 
 
 
@@ -93,14 +112,7 @@ int main(void)
 		.set_connection_tries(10)
 		.build();
 
-	Cross left_cross(
-		PIN('G', 12),
-		PIN('G', 1),
-		PIN('E', 6),
-		PIN('G', 9),
-		outputs,
-		SIZEOF_ARRAY(outputs)
-	);
+
 	
 	
 	Chain chain(
@@ -108,40 +120,72 @@ int main(void)
 		Output(PIN('A', 5), PIN('Z', 0), NULL, "PMWB"),
 		&mymqtt,
 		"CHAIN",
+		CHAIN_MAX_PWM,
+		PIN('B', 0),
+		Output(PIN('Z', 0), PIN('Z', 0), &mymqtt, "OC")
+	);
+
+	// Sorted by the position of the LEDs on the front, from left to right
+	Channel channels[] = {
+		{
+			PIN('C', 10), "Motorbr.", "V77", CHAIN_MAX_PWM,
+			[&chain](int value) { chain.set(value); },
+			[&chain]() { return chain.get(); }
+		},
+		output_channel(PIN('C', 12), "Q1", "V64", 1),
+		output_channel(PIN('D', 2), "Q2", "V66", 2),
+		output_channel(PIN('F', 6), "Q3", "V76", 3),
+		output_channel(PIN('F', 7), "Q4", "V75", 4),
+		output_channel(PIN('A', 15), "Q5", "V72", 5),
+		output_channel(PIN('A', 4), "Q6", "V71", 6),
+		output_channel(PIN('E', 2), "Q7", "V70", 7),
+		output_channel(PIN('E', 3), "Q8", "V68", 8),
+		output_channel(PIN('E', 4), "Q9", "V69", 9),
+		output_channel(PIN('E', 5), "Q10", "V67", 10),
+		output_channel(PIN('F', 8), "Q11", "V65", 11),
+		output_channel(PIN('D', 1), "Q12", "V62", 12),
+	};
+
+	Cross right_cross(
 		PIN('G', 10),
 		PIN('D', 5),
-		100,
-		PIN('B', 0),
-		Output(PIN('Z', 0), PIN('F', 7), &mymqtt, "OC")
+		PIN('D', 3),
+		PIN('D', 4),
+		channels,
+		SIZEOF_ARRAY(channels)
 	);
 	
 	
 	for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
-		HANDLE_INIT(outputs[i].init(80));
+		HANDLE_INIT(outputs[i].init(OUTPUT_MAX_PWM));
 	}
-	HANDLE_INIT(left_cross.init());
-	HANDLE_INIT(chain.init(100));
+	HANDLE_INIT(right_cross.init());
+	HANDLE_INIT(chain.init(CHAIN_MAX_PWM));
 
+
+	auto all_on = [&chain]() {
+		for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
+			outputs[i].set(60);
+		}
+		chain.set(30);
+	};
+	auto all_off = [&chain]() {
+		for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
+			outputs[i].set(0);
+		}
+		chain.set(0);
+	};
 
 	OnOff onoff(
 		&mymqtt,
-		PIN('D', 6),  //R - R
-		PIN('D', 7),   //R - L
-		[&outputs, &chain]() {
-			for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
-				outputs[i].set(60);
-			}
-			chain.set(30);
-		},
-		[&outputs, &chain]() {
-			for (int i = 0; i < SIZEOF_ARRAY(outputs); i++) {
-				outputs[i].set(0);
-			}
-			chain.set(0);
-		}
+		PIN('D', 6),
+		PIN('D', 7),
+		all_on,
+		all_off
 	);
 
 	HANDLE_INIT(onoff.init());
+	HANDLE_INIT(tui_start({&right_cross, &mymqtt, all_on, all_off}));
 
 	
 
@@ -232,7 +276,7 @@ int main(void)
 	for(;;) {
 
 		
-		left_cross.update();
+		right_cross.update();
 		onoff.update();
 		
 		k_sleep(K_MSEC(20));

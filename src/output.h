@@ -39,8 +39,7 @@ class Output {
         void toggle();
         void update();
         int init(uint8_t max_pwm);
-        void inc();
-        void dec();
+        int get() const { return _value; }
 
     private:
         void update_random();

@@ -1,7 +1,10 @@
 #include "debounce.h"
 #include "gpio.h"
 #include "handle.h"
-#include <stdio.h>
+
+#include <zephyr/kernel.h>
+#include <zephyr/logging/log.h>
+LOG_MODULE_REGISTER(debounce, LOG_LEVEL_INF);
 
 Debounce::Debounce() {
 
@@ -11,10 +14,8 @@ int Debounce::add(pin_t pin) {
     int ret = 0;
 
     if (_pos < MAX_PARALLEL_DEBOUNCE) {
+        _pins[_pos] = Pin();
         _pins[_pos].pin = pin;
-        _pins[_pos].delay = 3;
-        _pins[_pos].state = DebounceState::Idle;
-
         _pos++;
     } else {
         ret = -1;
@@ -24,46 +25,75 @@ int Debounce::add(pin_t pin) {
 }
 
 int Debounce::get(pin_t pin, bool *value) {
-    int ret = 0;
-    
     uint8_t pos = 0;
-
-    ret = get_pin(pin, &pos);
+    int ret = get_pin(pin, &pos);
     HANDLE_EXIT(ret);
 
-    struct Pin *tmp = &_pins[pos];
-    if (tmp->state == DebounceState::Active) {
-        *value = true;
-        tmp->state = DebounceState::WaitForFallingEdge;
-    } else {
-        *value = false;
-    }
+    *value = _pins[pos].press;
+    _pins[pos].press = false;
+
+    return ret;
+}
+
+int Debounce::get_release(pin_t pin, bool *value) {
+    uint8_t pos = 0;
+    int ret = get_pin(pin, &pos);
+    HANDLE_EXIT(ret);
+
+    *value = _pins[pos].release;
+    _pins[pos].release = false;
+
+    return ret;
+}
+
+int Debounce::get_held(pin_t pin, bool *value) {
+    uint8_t pos = 0;
+    int ret = get_pin(pin, &pos);
+    HANDLE_EXIT(ret);
+
+    *value = _pins[pos].held;
 
     return ret;
 }
 
 int Debounce::update() {
     int ret = 0;
+    int64_t now = k_uptime_get();
+
     for (int i = 0; i < _pos; i++) {
         struct Pin *pin = &_pins[i];
 
-        bool value = 0;
-        gpio_read(pin->pin, &value);
+        bool value = false;
+        ret = gpio_read(pin->pin, &value);
+        HANDLE_EXIT(ret);
 
-        if (value == true) {
-            if (pin->state == DebounceState::Idle) {
-                pin->state= DebounceState::DetectEdgeWait;
+        // A button that is already low at startup is most likely stuck or shorted
+        if (!pin->sampled) {
+            pin->sampled = true;
+            pin->blocked = value;
+            if (pin->blocked) {
+                LOG_WRN("Button P%c%d is low at startup, ignored until released",
+                        'A' + PINBANK(pin->pin), PINNO(pin->pin));
             }
-            else if (pin->state == DebounceState::DetectEdgeWait) {
-                if (pin->delay > 0) {
-                    pin->delay--;
-                } else {
-                    pin->state = DebounceState::Active;
-                }
-            }
-        } else {
-            if (pin->state == DebounceState::WaitForFallingEdge) {
-                pin->state = DebounceState::Idle;
+        }
+        if (pin->blocked) {
+            pin->blocked = value;
+            continue;
+        }
+
+        if (value != pin->raw) {
+            pin->raw = value;
+            pin->changed_at = now;
+        }
+
+        // Take over the new level once it was stable long enough
+        if (pin->raw != pin->held && now - pin->changed_at >= DEBOUNCE_TIME_MS) {
+            pin->held = pin->raw;
+            if (pin->held) {
+                pin->press = true;
+                LOG_INF("Button P%c%d pressed", 'A' + PINBANK(pin->pin), PINNO(pin->pin));
+            } else {
+                pin->release = true;
             }
         }
     }
